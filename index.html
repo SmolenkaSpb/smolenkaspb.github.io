@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>ПКСЭГ «Смоленка»</title>
+<meta name="description" content="Реквизиты для взносов, контакты, документы и отчёты гаражного кооператива «Смоленка».">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚘</text></svg>">
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --text: #1b1f24;
+    --muted: #667080;
+    --line: #e4e7ec;
+    --accent: #1f6feb;
+    --accent-text: #ffffff;
+    --soft: #eef4ff;
+    --warn-bg: #fff7e0;
+    --warn-line: #f0d48a;
+    --ok: #1a7f4b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101317;
+      --card: #191d23;
+      --text: #e7eaee;
+      --muted: #97a1b0;
+      --line: #2a3038;
+      --accent: #5b9dff;
+      --accent-text: #0b1220;
+      --soft: #1c2636;
+      --warn-bg: #2b2513;
+      --warn-line: #5c4d1c;
+      --ok: #4cc38a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 14px 40px;
+  }
+  header { padding: 8px 4px 16px; }
+  h1 { margin: 0; font-size: 26px; line-height: 1.2; }
+  header p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  h2 { margin: 0 0 10px; font-size: 19px; }
+  a { color: var(--accent); }
+
+  .rows { margin: 0; }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .row:first-child { border-top: 0; padding-top: 2px; }
+  .row dt { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+  .row dd { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+  .row dd.num { font-variant-numeric: tabular-nums; letter-spacing: .02em; font-weight: 600; }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    color: var(--accent);
+    padding: 7px 11px;
+    font-size: 14px;
+    white-space: nowrap;
+    min-height: 36px;
+  }
+  button.done { color: var(--ok); }
+  button.all {
+    width: 100%;
+    margin-top: 12px;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+    font-weight: 600;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  button.all.done { color: var(--accent-text); }
+
+  .note {
+    margin: 14px 0 0;
+    padding: 11px 13px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    border-radius: 10px;
+    font-size: 15px;
+  }
+
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { padding: 9px 0; border-top: 1px solid var(--line); }
+  .list li:first-child { border-top: 0; padding-top: 2px; }
+  .list li:last-child { padding-bottom: 2px; }
+  .list .label { display: block; color: var(--muted); font-size: 13px; }
+  .list a { font-size: 16px; }
+
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn {
+    flex: 1 1 140px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+
+  @media (min-width: 600px) {
+    main { padding-top: 36px; }
+    h1 { font-size: 30px; }
+    section { padding: 20px 22px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>🚘 ПКСЭГ «Смоленка»</h1>
+    <p>Реквизиты для взносов, контакты, документы и отчёты</p>
+  </header>
+
+  <section>
+    <h2>Реквизиты</h2>
+    <dl class="rows" id="req">
+      <div class="row">
+        <dt>Получатель</dt>
+        <dd>ПОТРЕБИТЕЛЬСКИЙ КООПЕРАТИВ ПО СТРОИТЕЛЬСТВУ И ЭКСПЛУАТАЦИИ ГАРАЖЕЙ "СМОЛЕНКА"</dd>
+        <button type="button">Копировать</button>
+      </div>
+      <div class="row">
+        <dt>ИНН</dt>
+        <dd class="num">7801089116</dd>
+        <button type="button">Копировать</button>
+      </div>
+      <div class="row">
+        <dt>КПП</dt>
+        <dd class="num">780101001</dd>
+        <button type="button">Копировать</button>
+      </div>
+      <div class="row">
+        <dt>Расчётный счёт</dt>
+        <dd class="num">40703810517135000049</dd>
+        <button type="button">Копировать</button>
+      </div>
+      <div class="row">
+        <dt>Банк</dt>
+        <dd>ФИЛИАЛ "ЦЕНТРАЛЬНЫЙ" БАНКА ВТБ (ПАО)</dd>
+        <button type="button">Копировать</button>
+      </div>
+      <div class="row">
+        <dt>БИК</dt>
+        <dd class="num">044525411</dd>
+        <button type="button">Копировать</button>
+      </div>
+      <div class="row">
+        <dt>Корреспондентский счёт</dt>
+        <dd class="num">30101810145250000411</dd>
+        <button type="button">Копировать</button>
+      </div>
+      <div class="row">
+        <dt>Назначение платежа</dt>
+        <dd>Взнос за Х квартал 20ХХ года, гараж № Х</dd>
+        <button type="button">Копировать</button>
+      </div>
+      <div class="row">
+        <dt>Юридический адрес</dt>
+        <dd>199178, Г.САНКТ-ПЕТЕРБУРГ, НАБ. РЕКИ СМОЛЕНКИ, Д. 27, ЛИТЕР А</dd>
+        <button type="button">Копировать</button>
+      </div>
+    </dl>
+    <button type="button" class="all" id="copy-all">Скопировать все реквизиты</button>
+    <p class="note">
+      <strong>Важно:</strong> в назначении платежа укажите слово «Взнос», чтобы налоговая понимала,
+      что это целевой платёж. Вся остальная информация нужна для меня.
+      Взнос может быть как за квартал (4500 ₽), так и за полгода или год.
+    </p>
+  </section>
+
+  <section>
+    <h2>Контакты</h2>
+    <ul class="list">
+      <li>
+        <span class="label">Председатель</span>
+        <a href="https://disk.yandex.ru/i/ERAUbeqXG3aGhA" target="_blank" rel="noopener">Брагин Павел Андреевич</a>
+      </li>
+      <li>
+        <span class="label">Телефон</span>
+        <a href="tel:+79952341111">+7 995 234-11-11</a>
+      </li>
+    </ul>
+    <div class="buttons">
+      <a class="btn primary" href="tel:+79952341111">Позвонить</a>
+      <a class="btn" href="https://t.me/+OzvdoehfO7dlMDdi" target="_blank" rel="noopener">Группа в Telegram</a>
+      <a class="btn" href="https://max.ru/join/W1NVmRG1EGF-tEyC3AO_6YmPRljz_OkUfyFeIYQFCik" target="_blank" rel="noopener">Группа в MAX</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Документы</h2>
+    <ul class="list">
+      <li><a href="https://disk.yandex.ru/i/dz3Lug0CdmoeWw" target="_blank" rel="noopener">Устав</a></li>
+      <li><a href="https://disk.yandex.ru/i/-QlGgMO2wdKCRg" target="_blank" rel="noopener">Протокол собрания 2025</a></li>
+      <li>
+        Протоколы собрания 2024:
+        <a href="https://disk.yandex.ru/i/t6qfPgkIM7l74g" target="_blank" rel="noopener">первый</a>
+        и
+        <a href="https://disk.yandex.ru/i/YhOtilos3k8LXg" target="_blank" rel="noopener">второй</a>
+      </li>
+      <li><a href="https://disk.yandex.ru/i/eTNROkW5wVOqOw" target="_blank" rel="noopener">Договор аренды 2025</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Отчёты</h2>
+    <div class="buttons" style="margin-top:0">
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/1njOmAn-0iHGbVX--Vl-7CVpqLA3AonpNbuzpElse_4w/edit?usp=sharing" target="_blank" rel="noopener">2027 год</a>
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/1IKm5qdJja_aR18x_Mabek0zc09-B9RN2PVbNzCUPWPA/edit?usp=sharing" target="_blank" rel="noopener">2026 год</a>
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/14qtt1UTg5_fFicl57c5-YOWOwxePRFZyzSvAgPX5FPA/edit?usp=sharing" target="_blank" rel="noopener">2025 год</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  function flash(btn, label) {
+    var old = btn.dataset.label || btn.textContent;
+    btn.dataset.label = old;
+    btn.textContent = label;
+    btn.classList.add('done');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () {
+      btn.textContent = old;
+      btn.classList.remove('done');
+    }, 1500);
+  }
+  var rows = document.querySelectorAll('#req .row');
+  rows.forEach(function (row) {
+    var btn = row.querySelector('button');
+    btn.setAttribute('aria-label', 'Копировать: ' + row.querySelector('dt').textContent);
+    btn.addEventListener('click', function () {
+      copyText(row.querySelector('dd').textContent.trim()).then(
+        function () { flash(btn, '✓ Готово'); },
+        function () { flash(btn, 'Не вышло'); }
+      );
+    });
+  });
+  document.getElementById('copy-all').addEventListener('click', function () {
+    var btn = this;
+    var text = Array.prototype.map.call(rows, function (row) {
+      return row.querySelector('dt').textContent + ': ' + row.querySelector('dd').textContent.trim();
+    }).join('\n');
+    copyText(text).then(
+      function () { flash(btn, '✓ Скопировано'); },
+      function () { flash(btn, 'Не удалось скопировать'); }
+    );
+  });
+</script>
+</body>
+</html>
