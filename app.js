@@ -55,10 +55,10 @@ if (typeof document !== 'undefined') (function () {
   var current = null;
   var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
-  // Годы: текущий и четыре следующих. За прошлые годы не платят.
+  // Годы: прошлый, текущий, следующий.
   var now = new Date();
   var thisYear = now.getFullYear();
-  [0, 1, 2, 3, 4].map(function (i) { return thisYear + i; }).forEach(function (y) {
+  [thisYear - 1, thisYear, thisYear + 1].forEach(function (y) {
     var label = document.createElement('label');
     var input = document.createElement('input');
     input.type = 'radio'; input.name = 'year'; input.value = y;
