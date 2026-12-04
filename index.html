@@ -6,15 +6,15 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <title>ПКСЭГ «Смоленка»</title>
-<meta name="description" content="Реквизиты для взносов, контакты, документы и отчёты гаражного кооператива «Смоленка».">
+<meta name="description" content="Оплата взноса, реквизиты, контакты, документы и отчёты гаражного кооператива «Смоленка».">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚘</text></svg>">
 <style>
   :root {
     --bg: #f4f5f7;
     --card: #ffffff;
     --text: #1b1f24;
-    --muted: #667080;
-    --line: #e4e7ec;
+    --muted: #5d6675;
+    --line: #dfe3e9;
     --accent: #1f6feb;
     --accent-text: #ffffff;
     --soft: #eef4ff;
@@ -27,9 +27,9 @@
       --bg: #101317;
       --card: #191d23;
       --text: #e7eaee;
-      --muted: #97a1b0;
-      --line: #2a3038;
-      --accent: #5b9dff;
+      --muted: #a3acb9;
+      --line: #2e353e;
+      --accent: #6aa6ff;
       --accent-text: #0b1220;
       --soft: #1c2636;
       --warn-bg: #2b2513;
@@ -43,16 +43,12 @@
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
-  main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 20px 14px 40px;
-  }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 14px 40px; }
   header { padding: 8px 4px 16px; }
-  h1 { margin: 0; font-size: 26px; line-height: 1.2; }
-  header p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  h1 { margin: 0; font-size: 27px; line-height: 1.2; }
+  header p { margin: 6px 0 0; color: var(--muted); }
   section {
     background: var(--card);
     border: 1px solid var(--line);
@@ -60,23 +56,54 @@
     padding: 16px;
     margin-bottom: 14px;
   }
-  h2 { margin: 0 0 10px; font-size: 19px; }
+  h2 { margin: 0 0 12px; font-size: 21px; }
   a { color: var(--accent); }
+  [hidden] { display: none !important; }
 
-  .qr { margin: 0 0 14px; text-align: center; }
-  .qr img {
-    display: block;
-    width: 100%;
-    max-width: 260px;
-    height: auto;
-    margin: 0 auto;
-    padding: 10px;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    image-rendering: pixelated;
+  /* Оплата */
+  .tariff { margin: 0 0 16px; }
+  .tariff b { font-size: 24px; }
+  .tariff span { display: block; color: var(--muted); font-size: 15px; }
+
+  .field { margin: 0 0 14px; border: 0; padding: 0; min-width: 0; }
+  .field > label, .field > legend {
+    display: block; padding: 0; margin-bottom: 6px; font-size: 15px; color: var(--muted);
   }
-  .qr figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
+  input[type="text"] {
+    width: 100%;
+    max-width: 200px;
+    font: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 9px 12px;
+    min-height: 48px;
+    color: var(--text);
+    background: var(--bg);
+    border: 2px solid var(--line);
+    border-radius: 10px;
+  }
+  input[type="text"]:focus { outline: none; border-color: var(--accent); }
+  input[type="text"].need { border-color: #d9822b; }
+
+  .seg { display: flex; gap: 6px; }
+  .seg label { flex: 1 1 0; min-width: 0; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 6px 8px;
+    border: 2px solid var(--line); border-radius: 10px;
+    background: var(--bg); cursor: pointer; text-align: center;
+    font-weight: 600;
+  }
+  .seg input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  .seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .result {
+    margin-top: 4px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 4px 14px;
+  }
 
   .rows { margin: 0; }
   .row {
@@ -84,13 +111,15 @@
     grid-template-columns: 1fr auto;
     gap: 2px 10px;
     align-items: center;
-    padding: 10px 0;
+    padding: 11px 0;
     border-top: 1px solid var(--line);
   }
-  .row:first-child { border-top: 0; padding-top: 2px; }
-  .row dt { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
-  .row dd { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+  .row:first-child { border-top: 0; }
+  .row dt { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
+  .row dd { margin: 0; overflow-wrap: anywhere; }
   .row dd.num { font-variant-numeric: tabular-nums; letter-spacing: .02em; font-weight: 600; }
+  .row dd.big { font-size: 19px; font-weight: 600; }
+  .row dd.todo { color: #d9822b; font-weight: 600; }
 
   button {
     font: inherit;
@@ -99,23 +128,48 @@
     border: 1px solid var(--line);
     background: var(--soft);
     color: var(--accent);
-    padding: 7px 11px;
-    font-size: 14px;
+    padding: 8px 12px;
+    font-size: 15px;
     white-space: nowrap;
-    min-height: 36px;
+    min-height: 42px;
   }
+  button:disabled { opacity: .45; cursor: default; }
   button.done { color: var(--ok); }
-  button.all {
+  button.wide {
     width: 100%;
     margin-top: 12px;
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-text);
     font-weight: 600;
-    min-height: 44px;
-    font-size: 16px;
+    min-height: 48px;
+    font-size: 17px;
   }
-  button.all.done { color: var(--accent-text); }
+  button.wide.second { background: var(--soft); color: var(--accent); border-color: var(--line); }
+  button.wide.done { color: var(--accent-text); }
+  button.wide.second.done { color: var(--ok); }
+
+  .qr { margin: 16px 0 0; text-align: center; }
+  .qr canvas, .qr img {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    image-rendering: pixelated;
+  }
+  .qr .empty {
+    max-width: 280px;
+    margin: 0 auto;
+    padding: 28px 16px;
+    border: 2px dashed var(--line);
+    border-radius: 12px;
+    color: var(--muted);
+  }
+  .qr figcaption { margin: 10px auto 0; max-width: 420px; color: var(--muted); font-size: 15px; }
 
   .note {
     margin: 14px 0 0;
@@ -126,12 +180,16 @@
     font-size: 15px;
   }
 
+  details { border-top: 1px solid var(--line); padding: 11px 0 0; }
+  summary { cursor: pointer; color: var(--accent); font-size: 15px; min-height: 30px; }
+  details .row { border-top: 0; padding-bottom: 0; }
+
   .list { list-style: none; margin: 0; padding: 0; }
-  .list li { padding: 9px 0; border-top: 1px solid var(--line); }
+  .list li { padding: 10px 0; border-top: 1px solid var(--line); }
   .list li:first-child { border-top: 0; padding-top: 2px; }
   .list li:last-child { padding-bottom: 2px; }
-  .list .label { display: block; color: var(--muted); font-size: 13px; }
-  .list a { font-size: 16px; }
+  .list .label { display: block; color: var(--muted); font-size: 15px; }
+  .list .sub { display: block; font-size: 15px; margin-top: 2px; }
 
   .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .btn {
@@ -139,7 +197,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
+    min-height: 48px;
     padding: 8px 14px;
     border-radius: 10px;
     background: var(--soft);
@@ -152,7 +210,7 @@
 
   @media (min-width: 600px) {
     main { padding-top: 36px; }
-    h1 { font-size: 30px; }
+    h1 { font-size: 31px; }
     section { padding: 20px 22px; }
   }
 </style>
@@ -161,15 +219,84 @@
 <main>
   <header>
     <h1>🚘 ПКСЭГ «Смоленка»</h1>
-    <p>Реквизиты для взносов, контакты, документы и отчёты</p>
+    <p>Оплата взноса, реквизиты, контакты и документы</p>
   </header>
+
+  <section id="pay">
+    <h2>Оплата взноса</h2>
+    <p class="tariff">
+      <b>4 500 ₽ за квартал</b>
+      <span>Можно заплатить сразу за полгода или за год.</span>
+    </p>
+
+    <form id="form" autocomplete="off" onsubmit="return false">
+      <div class="field">
+        <label for="garage">Номер вашего гаража</label>
+        <input type="text" id="garage" inputmode="numeric" maxlength="6" placeholder="например, 15">
+      </div>
+
+      <fieldset class="field">
+        <legend>За какой срок платите</legend>
+        <div class="seg">
+          <label><input type="radio" name="kind" value="q" checked><span>Квартал</span></label>
+          <label><input type="radio" name="kind" value="h"><span>Полгода</span></label>
+          <label><input type="radio" name="kind" value="y"><span>Год</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field" id="f-quarter">
+        <legend>Какой квартал</legend>
+        <div class="seg">
+          <label><input type="radio" name="quarter" value="1"><span>1</span></label>
+          <label><input type="radio" name="quarter" value="2"><span>2</span></label>
+          <label><input type="radio" name="quarter" value="3"><span>3</span></label>
+          <label><input type="radio" name="quarter" value="4"><span>4</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field" id="f-half" hidden>
+        <legend>Какое полугодие</legend>
+        <div class="seg">
+          <label><input type="radio" name="half" value="1"><span>Первое</span></label>
+          <label><input type="radio" name="half" value="2"><span>Второе</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Год</legend>
+        <div class="seg" id="years"></div>
+      </fieldset>
+    </form>
+
+    <dl class="rows result" id="result" aria-live="polite">
+      <div class="row">
+        <dt>Назначение платежа</dt>
+        <dd id="purpose">Взнос за Х квартал 20ХХ года, гараж № Х</dd>
+        <button type="button" id="copy-purpose">Копировать</button>
+      </div>
+      <div class="row">
+        <dt>Сумма</dt>
+        <dd class="big" id="sum">4 500 ₽</dd>
+        <button type="button" id="copy-sum">Копировать</button>
+      </div>
+    </dl>
+
+    <figure class="qr">
+      <div class="empty" id="qr-empty">Введите номер гаража — здесь появится QR-код с готовым платежом</div>
+      <canvas id="qr" width="10" height="10" hidden role="img" aria-label="QR-код для оплаты взноса"></canvas>
+      <noscript><img src="qr.png" width="440" height="440" alt="QR-код с реквизитами"></noscript>
+      <figcaption id="qr-hint" hidden></figcaption>
+    </figure>
+    <button type="button" class="wide" id="save-qr" hidden>Сохранить QR-код</button>
+
+    <p class="note">
+      Слово «Взнос» в назначении обязательно: по нему налоговая видит, что это целевой платёж.
+      Период и номер гаража нужны председателю, чтобы зачесть платёж за вашим гаражом.
+    </p>
+  </section>
 
   <section>
     <h2>Реквизиты</h2>
-    <figure class="qr">
-      <img src="qr.png" width="440" height="440" alt="QR-код для оплаты взноса">
-      <figcaption>Отсканируйте QR-код в приложении банка, реквизиты подставятся сами</figcaption>
-    </figure>
     <dl class="rows" id="req">
       <div class="row">
         <dt>Получатель</dt>
@@ -206,23 +333,16 @@
         <dd class="num">30101810145250000411</dd>
         <button type="button">Копировать</button>
       </div>
-      <div class="row">
-        <dt>Назначение платежа</dt>
-        <dd>Взнос за Х квартал 20ХХ года, гараж № Х</dd>
-        <button type="button">Копировать</button>
-      </div>
-      <div class="row">
-        <dt>Юридический адрес</dt>
-        <dd>199178, Г.САНКТ-ПЕТЕРБУРГ, НАБ. РЕКИ СМОЛЕНКИ, Д. 27, ЛИТЕР А</dd>
-        <button type="button">Копировать</button>
-      </div>
+      <details>
+        <summary>Юридический адрес</summary>
+        <div class="row">
+          <dt>Юридический адрес</dt>
+          <dd>199178, Г.САНКТ-ПЕТЕРБУРГ, НАБ. РЕКИ СМОЛЕНКИ, Д. 27, ЛИТЕР А</dd>
+          <button type="button">Копировать</button>
+        </div>
+      </details>
     </dl>
-    <button type="button" class="all" id="copy-all">Скопировать все реквизиты</button>
-    <p class="note">
-      <strong>Важно:</strong> в назначении платежа укажите слово «Взнос», чтобы налоговая понимала,
-      что это целевой платёж. Вся остальная информация нужна для меня.
-      Взнос может быть как за квартал (4500 ₽), так и за полгода или год.
-    </p>
+    <button type="button" class="wide second" id="copy-all">Скопировать все реквизиты</button>
   </section>
 
   <section>
@@ -230,7 +350,8 @@
     <ul class="list">
       <li>
         <span class="label">Председатель</span>
-        <a href="https://disk.yandex.ru/i/ERAUbeqXG3aGhA" target="_blank" rel="noopener">Брагин Павел Андреевич</a>
+        Брагин Павел Андреевич
+        <a class="sub" href="https://disk.yandex.ru/i/ERAUbeqXG3aGhA" target="_blank" rel="noopener">Лист записи ЕГРЮЛ</a>
       </li>
       <li>
         <span class="label">Телефон</span>
@@ -269,54 +390,7 @@
   </section>
 </main>
 
-<script>
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
-    return new Promise(function (resolve, reject) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
-      document.body.removeChild(ta);
-    });
-  }
-  function flash(btn, label) {
-    var old = btn.dataset.label || btn.textContent;
-    btn.dataset.label = old;
-    btn.textContent = label;
-    btn.classList.add('done');
-    clearTimeout(btn._t);
-    btn._t = setTimeout(function () {
-      btn.textContent = old;
-      btn.classList.remove('done');
-    }, 1500);
-  }
-  var rows = document.querySelectorAll('#req .row');
-  rows.forEach(function (row) {
-    var btn = row.querySelector('button');
-    btn.setAttribute('aria-label', 'Копировать: ' + row.querySelector('dt').textContent);
-    btn.addEventListener('click', function () {
-      copyText(row.querySelector('dd').textContent.trim()).then(
-        function () { flash(btn, '✓ Готово'); },
-        function () { flash(btn, 'Не вышло'); }
-      );
-    });
-  });
-  document.getElementById('copy-all').addEventListener('click', function () {
-    var btn = this;
-    var text = Array.prototype.map.call(rows, function (row) {
-      return row.querySelector('dt').textContent + ': ' + row.querySelector('dd').textContent.trim();
-    }).join('\n');
-    copyText(text).then(
-      function () { flash(btn, '✓ Скопировано'); },
-      function () { flash(btn, 'Не удалось скопировать'); }
-    );
-  });
-</script>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
