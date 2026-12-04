@@ -63,6 +63,21 @@
   h2 { margin: 0 0 10px; font-size: 19px; }
   a { color: var(--accent); }
 
+  .qr { margin: 0 0 14px; text-align: center; }
+  .qr img {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    margin: 0 auto;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    image-rendering: pixelated;
+  }
+  .qr figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
+
   .rows { margin: 0; }
   .row {
     display: grid;
@@ -151,6 +166,10 @@
 
   <section>
     <h2>Реквизиты</h2>
+    <figure class="qr">
+      <img src="qr.png" width="440" height="440" alt="QR-код для оплаты взноса">
+      <figcaption>Отсканируйте QR-код в приложении банка, реквизиты подставятся сами</figcaption>
+    </figure>
     <dl class="rows" id="req">
       <div class="row">
         <dt>Получатель</dt>
