@@ -134,22 +134,68 @@
         notice.hidden = true;
         const login = document.querySelector('#login');
         const work = document.querySelector('#admin-work');
+        const receivedTime = new Intl.DateTimeFormat('ru-RU', {
+            day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Moscow'
+        });
         let authorization;
         const admin = (path, options = {}) =>
             call(path, {...options, headers: {...options.headers, Authorization: authorization}});
+
+        function metricRow(parent, title) {
+            const cell = add(parent, 'div', undefined, 'registry-cell');
+            add(cell, 'dt', title);
+            return add(cell, 'dd');
+        }
+
+        function addBallot(list, row, questions, published) {
+            const [state, id, when, garage, surname, repeated, ...answers] = row;
+            const entry = add(list, 'li', undefined, 'registry-ballot');
+            const fields = add(entry, 'dl', undefined, 'registry-ballot-fields');
+            metricRow(fields, 'Гараж').textContent = '№' + garage;
+            metricRow(fields, 'Фамилия').textContent = surname;
+            const time = add(metricRow(fields, 'Получен (МСК)'), 'time', receivedTime.format(new Date(when)));
+            time.dateTime = when;
+            const status = state === 'Заменён' ? state : state === 'Да' ? 'Учтён' : published ? 'Не учтён' : 'На проверке';
+            const statusField = metricRow(fields, 'Статус');
+            add(statusField, 'span', status, state === 'Да' ? 'registry-status accepted' : 'registry-status');
+            if (repeated) add(statusField, 'span', 'Последний голос по гаражу', 'registry-note');
+
+            const selection = metricRow(fields, 'Решение организатора');
+            if (!published && state !== 'Заменён') {
+                const label = add(selection, 'label', undefined, 'registry-select');
+                const checkbox = add(label, 'input');
+                checkbox.type = 'checkbox';
+                checkbox.name = 'accepted';
+                checkbox.value = id;
+                checkbox.checked = state === 'Да';
+                checkbox.setAttribute('aria-label', 'Учесть бюллетень ' + id + ' гаража ' + garage);
+                add(label, 'span', 'Учесть');
+            } else {
+                selection.textContent = state === 'Да' ? 'Учтён' : 'Не учтён';
+            }
+            const details = add(entry, 'details', undefined, 'registry-answers');
+            add(details, 'summary', 'Ответы · бюллетень №' + id);
+            const listOfAnswers = add(details, 'dl');
+            questions.forEach(([number, label], i) => {
+                const answer = metricRow(listOfAnswers, number + '. ' + label);
+                answer.textContent = answers[i] || 'Ответ отсутствует';
+            });
+        }
 
         async function load(mode = 'register') {
             const container = document.querySelector('#admin-content');
             notice.hidden = true;
             const preview = mode === 'results';
+            const session = authorization;
             const data = await admin('/api/admin' + (preview ? '/results' : ''));
+            if (session !== authorization) return;
             container.replaceChildren();
             if (preview) {
-                showResults(container, data);
-                const back = add(container, 'button', 'К реестру', 'secondary');
+                const actions = add(container, 'div', undefined, 'button-row registry-actions');
+                const back = add(actions, 'button', 'К реестру', 'secondary');
                 back.addEventListener('click', () => load().catch(showError));
                 if (data.can_publish) {
-                    const publish = add(container, 'button', 'Опубликовать итоги');
+                    const publish = add(actions, 'button', 'Опубликовать итоги');
                     publish.addEventListener('click', async () => {
                         if (!confirm('Показать итоговые суммы всем участникам?')) return;
                         publish.disabled = true;
@@ -164,13 +210,17 @@
                         }
                     });
                 }
+                showResults(add(container, 'div'), data);
                 return;
             }
 
-            add(container, 'p', 'Отправок: ' + data.rows.length + '. Гаражей: ' +
-                data.garages + '. Учтено: ' + data.accepted + '.');
-            const actions = add(container, 'div', undefined, 'button-row');
-            const results = add(actions, 'button', 'Предварительные итоги', 'secondary');
+            if (data.test_mode) add(container, 'p', 'Тестовый реестр', 'hint');
+            const stats = add(container, 'dl', undefined, 'registry-stats');
+            metricRow(stats, 'Отправок').textContent = data.rows.length;
+            metricRow(stats, 'Гаражей').textContent = data.garages;
+            metricRow(stats, 'Учтено').textContent = data.accepted;
+            const actions = add(container, 'div', undefined, 'button-row registry-actions');
+            const results = add(actions, 'button', 'Итоги по проверенным', 'secondary');
             results.addEventListener('click', () => load('results').catch(showError));
             const download = add(actions, 'button', 'Скачать CSV', 'secondary');
             download.addEventListener('click', async () => {
@@ -186,33 +236,16 @@
                     setTimeout(() => URL.revokeObjectURL(url), 1000);
                 } catch (error) { showError(error); }
             });
+            if (!data.rows.length) {
+                add(container, 'p', 'Бюллетеней пока нет.', 'step');
+                return;
+            }
             const form = add(container, 'form');
-            const region = add(form, 'div', undefined, 'table-scroll');
-            region.tabIndex = 0;
-            region.setAttribute('role', 'region');
-            region.setAttribute('aria-label', 'Реестр бюллетеней');
-            const table = add(region, 'table');
-            add(table, 'caption', 'Бюллетени для проверки');
-            const header = add(add(table, 'thead'), 'tr');
-            data.headings.forEach(label => { add(header, 'th', label).scope = 'col'; });
-            const rows = add(table, 'tbody');
-            data.rows.forEach(([state, id, ...cells]) => {
-                const row = add(rows, 'tr');
-                const counted = add(row, 'td');
-                if (state === 'Заменён' || data.published) counted.textContent = state;
-                else {
-                    const label = add(counted, 'label', undefined, 'review-toggle');
-                    const checkbox = add(label, 'input');
-                    checkbox.type = 'checkbox';
-                    checkbox.name = 'accepted';
-                    checkbox.value = id;
-                    checkbox.checked = state === 'Да';
-                    checkbox.setAttribute('aria-label', 'Учесть бюллетень ' + id);
-                }
-                [id, ...cells].forEach(cell => add(row, 'td', cell));
-            });
+            const rows = add(form, 'ul', undefined, 'registry-ballots');
+            const questions = data.questions || data.headings.slice(6).map(number => [number, '']);
+            data.rows.forEach(row => addBallot(rows, row, questions, data.published));
             if (!data.published) {
-                const save = add(form, 'button', 'Сохранить и показать итоги');
+                const save = add(add(form, 'div', undefined, 'registry-save'), 'button', 'Сохранить и показать итоги');
                 save.type = 'submit';
                 form.addEventListener('submit', async event => {
                     event.preventDefault();

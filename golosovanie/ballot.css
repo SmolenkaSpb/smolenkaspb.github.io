@@ -107,3 +107,45 @@ caption { text-align: left; margin-bottom: .6rem; }
     padding: .25rem .6rem; border: 1px solid var(--divider); border-radius: .45rem;
     background: var(--background); font-variant-numeric: tabular-nums;
 }
+
+[data-screen=admin].wide { max-width: 70rem; }
+.admin-login { max-width: 31rem; }
+.admin-login .field { margin-top: 0; }
+.admin-session { display: flex; justify-content: flex-end; margin-bottom: .75rem; }
+.admin-session button { min-height: 44px; }
+.registry-actions { margin: .85rem 0 1.15rem; }
+.registry-actions button { flex-grow: 0; }
+.registry-stats, .registry-ballot-fields {
+    display: grid; gap: .75rem; margin: 0;
+}
+.registry-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 31rem; }
+.registry-cell { min-width: 0; overflow-wrap: anywhere; }
+.registry-cell dt { color: var(--muted); font-size: .85rem; }
+.registry-cell dd { margin: .2rem 0 0; font-weight: 650; }
+.registry-stats .registry-cell {
+    padding: .55rem .65rem; border: 1px solid var(--divider); border-radius: .6rem; background: var(--surface);
+}
+.registry-stats dd { font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+.registry-ballots { list-style: none; padding: 0; margin: .5rem 0 1rem; }
+.registry-ballot {
+    min-width: 0; padding: .9rem 1rem; margin-bottom: .65rem;
+    background: var(--surface); border: 1px solid var(--divider); border-radius: .75rem;
+}
+.registry-ballot-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 52rem) {
+    .registry-ballot-fields { grid-template-columns: minmax(0, .7fr) minmax(0, 1.4fr) minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.3fr); }
+}
+.registry-status { display: inline-block; padding: .15rem .5rem; background: var(--background); border-radius: .45rem; }
+.registry-status.accepted { background: var(--selected); color: var(--accent); }
+.registry-note { display: block; color: var(--muted); font-size: .85rem; font-weight: 400; margin-top: .25rem; }
+.registry-select { display: flex; align-items: center; gap: .4rem; min-height: 44px; cursor: pointer; }
+.registry-select input { flex: 0 0 auto; margin: 0; width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+.registry-answers { margin-top: .7rem; border-top: 1px solid var(--divider); }
+.registry-answers summary { padding: .65rem 0 .15rem; color: var(--accent); font-weight: 650; cursor: pointer; }
+.registry-answers dl { display: grid; gap: .65rem; margin: .5rem 0 .2rem; }
+.registry-answers .registry-cell { padding: .45rem .65rem; background: var(--background); border-radius: .45rem; }
+.registry-answers dt { font-size: .95rem; }
+.registry-save {
+    position: sticky; bottom: 0; padding: .65rem 0; background: var(--background); border-top: 1px solid var(--divider);
+}
+@media (max-width: 36rem) { .registry-save button { width: 100%; } }
