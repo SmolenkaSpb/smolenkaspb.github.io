@@ -38,6 +38,12 @@
         container.replaceChildren();
         const caption = data.preliminary ? 'Гаражей в сводке: ' : 'Учтено бюллетеней: ';
         add(container, 'p', caption + data.total + '.');
+        if (data.garage_numbers && data.garage_numbers.length) {
+            const card = add(container, 'section', undefined, 'step');
+            add(card, 'h2', 'Номера гаражей');
+            const list = add(card, 'ul', undefined, 'garage-list');
+            data.garage_numbers.forEach(number => add(list, 'li', '№' + number));
+        }
         data.results.forEach(([number, wording, counts]) => {
             const card = add(container, 'section', undefined, 'step');
             add(card, 'h2', number + '. ' + wording);
