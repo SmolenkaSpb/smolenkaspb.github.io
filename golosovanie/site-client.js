@@ -36,7 +36,8 @@
 
     function showResults(container, data) {
         container.replaceChildren();
-        add(container, 'p', 'Учтено бюллетеней: ' + data.total + '.');
+        const caption = data.preliminary ? 'Гаражей в сводке: ' : 'Учтено бюллетеней: ';
+        add(container, 'p', caption + data.total + '.');
         data.results.forEach(([number, wording, counts]) => {
             const card = add(container, 'section', undefined, 'step');
             add(card, 'h2', number + '. ' + wording);
@@ -59,7 +60,6 @@
         call('/api/status').then(state => {
             if (!state.open) {
                 notice.textContent = 'Приём голосов закрыт.';
-                document.querySelector('#results-link').hidden = false;
                 return;
             }
             if (state.version !== app.dataset.version) {
@@ -70,7 +70,7 @@
             const date = new Intl.DateTimeFormat('ru-RU', {
                 dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Moscow'
             }).format(new Date(state.closes_at));
-            const label = state.test_mode ? 'Тестовый режим. Пробные голоса не войдут в итоги. ' : '';
+            const label = state.test_mode ? 'Тестовый режим. Пробные голоса не войдут в официальные итоги. ' : '';
             document.querySelector('#deadline').textContent = label + 'До ' + date + ' по Москве';
             form.hidden = false;
         }).catch(showError);
@@ -98,15 +98,30 @@
     }
 
     if (app.dataset.screen === 'results') {
-        call('/api/results').then(data => {
-            if (!data.published) {
-                notice.textContent = data.test_mode ? 'Пробные итоги доступны организатору.' :
-                    'Итоги появятся после завершения голосования и проверки бюллетеней.';
-                return;
+        const container = document.querySelector('#results');
+        let loading = false;
+        let last = '';
+        const refresh = async () => {
+            if (loading) return;
+            loading = true;
+            try {
+                const data = await call('/api/results');
+                const current = JSON.stringify(data);
+                if (current !== last && (data.published || data.preliminary)) showResults(container, data);
+                last = current;
+                notice.hidden = false;
+                if (data.published) notice.textContent = 'Окончательные итоги после проверки бюллетеней.';
+                else if (data.test_mode) notice.textContent = 'Тестовые результаты. Пробные голоса не войдут в официальные итоги.';
+                else notice.textContent = 'Предварительный подсчёт по последнему бюллетеню каждого гаража.';
+            } catch (error) {
+                showError(error);
+            } finally {
+                loading = false;
             }
-            notice.hidden = true;
-            showResults(document.querySelector('#results'), data);
-        }).catch(showError);
+        };
+        refresh();
+        setInterval(() => { if (!document.hidden) refresh(); }, 15000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
     }
 
     if (app.dataset.screen === 'admin') {
