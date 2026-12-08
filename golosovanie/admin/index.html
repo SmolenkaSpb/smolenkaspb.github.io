@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src https://176.32.193.131:8443; form-action 'none'; base-uri 'none'">
+    <title>Закрытый реестр голосования — ПКСЭГ «Смоленка»</title>
+    <link rel="stylesheet" href="/golosovanie/ballot.css">
+    <script src="/golosovanie/site-client.js" defer></script>
+</head>
+<body>
+<main class="wide" data-api="https://176.32.193.131:8443" data-screen="admin" data-version="df1df9c5b6cf03d498aa353acf5bc720ccc08a4c0efac363c3f8ef329e04c049">
+    <header class="masthead"><p class="organization">ПКСЭГ «Смоленка»</p><h1>Закрытый реестр голосования</h1></header>
+    <p id="service-status" role="status" tabindex="-1">Проверяем доступность сервиса…</p>
+    <noscript><p>Для работы этой страницы включите JavaScript в браузере.</p></noscript>
+
+    <form id="login" class="step">
+        <label class="field" for="admin-password">Пароль организатора</label>
+        <input type="password" id="admin-password" autocomplete="current-password" required>
+        <button type="submit">Открыть реестр</button>
+    </form>
+    <section id="admin-work" hidden>
+        <button type="button" class="secondary" id="logout">Выйти</button>
+        <div id="admin-content"></div>
+    </section>
+
+</main>
+</body>
+</html>
