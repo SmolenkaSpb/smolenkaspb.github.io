@@ -70,7 +70,8 @@
             const date = new Intl.DateTimeFormat('ru-RU', {
                 dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Moscow'
             }).format(new Date(state.closes_at));
-            document.querySelector('#deadline').textContent = 'До ' + date + ' по Москве';
+            const label = state.test_mode ? 'Тестовый режим. Пробные голоса не войдут в итоги. ' : '';
+            document.querySelector('#deadline').textContent = label + 'До ' + date + ' по Москве';
             form.hidden = false;
         }).catch(showError);
 
@@ -99,7 +100,8 @@
     if (app.dataset.screen === 'results') {
         call('/api/results').then(data => {
             if (!data.published) {
-                notice.textContent = 'Итоги появятся после завершения голосования и проверки бюллетеней.';
+                notice.textContent = data.test_mode ? 'Пробные итоги доступны организатору.' :
+                    'Итоги появятся после завершения голосования и проверки бюллетеней.';
                 return;
             }
             notice.hidden = true;
