@@ -62,12 +62,9 @@
         submit.hidden = !canSendHere;
         back.hidden = index === 0 && !restoreEdit;
         back.textContent = restoreEdit ? 'Отмена' : 'Назад';
-        next.hidden = reviewing;
-        next.classList.toggle('secondary', canSendHere);
-        next.classList.toggle('next', !canSendHere);
+        next.hidden = canSendHere;
         if (restoreEdit) next.textContent = 'К проверке';
         else if (index === 0) next.textContent = 'К вопросам';
-        else if (index === questions.length) next.textContent = 'Проверить ответы';
         else next.textContent = 'Дальше';
         message.textContent = '';
         progress.value = reviewing ? questions.length : index;
