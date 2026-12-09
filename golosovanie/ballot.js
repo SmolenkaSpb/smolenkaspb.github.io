@@ -56,12 +56,15 @@
     function show(index, focus = true) {
         current = index;
         const reviewing = index === reviewIndex;
+        const canSendHere = reviewing || (index === questions.length && !restoreEdit);
         steps.forEach((step, i) => { step.hidden = i !== index; });
         review.hidden = !reviewing;
-        submit.hidden = !reviewing;
+        submit.hidden = !canSendHere;
         back.hidden = index === 0 && !restoreEdit;
         back.textContent = restoreEdit ? 'Отмена' : 'Назад';
         next.hidden = reviewing;
+        next.classList.toggle('secondary', canSendHere);
+        next.classList.toggle('next', !canSendHere);
         if (restoreEdit) next.textContent = 'К проверке';
         else if (index === 0) next.textContent = 'К вопросам';
         else if (index === questions.length) next.textContent = 'Проверить ответы';
@@ -103,7 +106,7 @@
         show(destination);
     });
     form.addEventListener('submit', event => {
-        if (current !== reviewIndex) {
+        if (current !== reviewIndex && (current !== questions.length || restoreEdit)) {
             event.preventDefault();
             return;
         }

@@ -75,13 +75,14 @@
         let saved = null;
         let open = false;
 
-        function showCabinet(focus = false) {
+        function showCabinet(focus = false, justSaved = false) {
             form.hidden = true;
             cabinet.hidden = false;
             edit.hidden = !open || !saved;
             savedAnswers.replaceChildren();
             stateText.textContent = saved ?
-                'Отправлен ' + dateFormat.format(new Date(saved.received_at)) + ' по Москве.' :
+                (justSaved ? 'Ваш голос учтён в предварительной сводке. ' : '') +
+                    'Бюллетень отправлен ' + dateFormat.format(new Date(saved.received_at)) + ' по Москве.' :
                 'Бюллетень ещё не отправлен.';
             if (saved) {
                 form.querySelectorAll('[data-number]').forEach(question => {
@@ -147,7 +148,7 @@
             body.set('previous_ballot', saved ? saved.id : 0);
             try {
                 saved = await call('/api/vote', {method: 'POST', body});
-                showCabinet(true);
+                showCabinet(true, true);
             } catch (error) {
                 showError(error);
                 notice.focus();
