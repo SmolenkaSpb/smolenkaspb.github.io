@@ -14,8 +14,6 @@
     const next = form.querySelector('#next');
     const submit = form.querySelector('#send-ballot');
     const message = form.querySelector('#step-error');
-    const garage = form.elements.namedItem('garage');
-    const surname = form.elements.namedItem('surname');
     const reviewIndex = steps.length;
     let current = 0;
     let restoreEdit = null;
@@ -47,7 +45,6 @@
 
     function buildReview() {
         reviewList.replaceChildren();
-        addReviewItem('Номер гаража и фамилия', garage.value + ', ' + surname.value, 0, 'Изменить данные');
         questions.forEach((question, i) => {
             const title = question.querySelector('legend').textContent;
             const selected = question.querySelector('input:checked');
@@ -78,16 +75,7 @@
     }
 
     function validate(index) {
-        if (index === 0) {
-            for (const field of [garage, surname]) {
-                field.value = field.value.trim();
-                if (!field.checkValidity()) {
-                    field.reportValidity();
-                    return false;
-                }
-            }
-            return true;
-        }
+        if (index === 0) return true;
         if (steps[index].querySelector('input:checked')) return true;
         message.textContent = 'Выберите один вариант ответа.';
         steps[index].querySelector('input').focus();
@@ -102,11 +90,9 @@
     }
 
     form.addEventListener('change', () => { message.textContent = ''; });
-    form.addEventListener('keydown', event => {
-        if (current === 0 && event.target instanceof HTMLInputElement && event.key === 'Enter') {
-            event.preventDefault();
-            advance();
-        }
+    form.addEventListener('ballot:review', () => {
+        restoreEdit = null;
+        show(reviewIndex);
     });
     next.addEventListener('click', advance);
     back.addEventListener('click', () => {
@@ -120,8 +106,7 @@
             event.preventDefault();
             return;
         }
-        const missing = steps.findIndex((step, index) => index === 0 ?
-            !garage.checkValidity() || !surname.checkValidity() : !step.querySelector('input:checked'));
+        const missing = steps.findIndex((step, index) => index > 0 && !step.querySelector('input:checked'));
         if (missing !== -1) {
             event.preventDefault();
             show(missing);

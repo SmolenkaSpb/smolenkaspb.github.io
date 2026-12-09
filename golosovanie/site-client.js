@@ -36,7 +36,7 @@
 
     function showResults(container, data) {
         container.replaceChildren();
-        const caption = data.preliminary ? 'Гаражей в сводке: ' : 'Учтено бюллетеней: ';
+        const caption = data.preliminary ? 'Участников в сводке: ' : 'Учтено бюллетеней: ';
         add(container, 'p', caption + data.total + '.');
         if (data.garage_numbers && data.garage_numbers.length) {
             const card = add(container, 'section', undefined, 'step');
@@ -44,13 +44,13 @@
             const list = add(card, 'ul', undefined, 'garage-list');
             data.garage_numbers.forEach(number => add(list, 'li', '№' + number));
         }
-        data.results.forEach(([number, wording, counts]) => {
+        data.results.forEach(([number, wording, counts, labels]) => {
             const card = add(container, 'section', undefined, 'step');
             add(card, 'h2', number + '. ' + wording);
             const list = add(card, 'ul', undefined, 'result-bars');
             counts.forEach((count, i) => {
                 const row = add(list, 'li');
-                add(row, 'span', ['За', 'Против', 'Воздержались'][i]);
+                add(row, 'span', (labels || ['За', 'Против', 'Воздержались'])[i]);
                 add(row, 'strong', String(count));
                 const bar = add(row, 'progress');
                 bar.setAttribute('aria-hidden', 'true');
@@ -63,26 +63,75 @@
     if (app.dataset.screen === 'vote') {
         const form = document.querySelector('#ballot');
         const send = document.querySelector('#send-ballot');
-        call('/api/status').then(state => {
-            if (!state.open) {
-                notice.textContent = 'Приём голосов закрыт.';
-                return;
+        const cabinet = document.querySelector('#cabinet');
+        const savedAnswers = document.querySelector('#saved-answers');
+        const edit = document.querySelector('#edit-ballot');
+        const goBack = document.querySelector('#return-to-cabinet');
+        const stateText = document.querySelector('#cabinet-state');
+        const invite = new URLSearchParams(location.hash.slice(1)).get('invite');
+        const dateFormat = new Intl.DateTimeFormat('ru-RU', {
+            dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Moscow'
+        });
+        let saved = null;
+        let open = false;
+
+        function showCabinet(focus = false) {
+            form.hidden = true;
+            cabinet.hidden = false;
+            edit.hidden = !open || !saved;
+            savedAnswers.replaceChildren();
+            stateText.textContent = saved ?
+                'Отправлен ' + dateFormat.format(new Date(saved.received_at)) + ' по Москве.' :
+                'Бюллетень ещё не отправлен.';
+            if (saved) {
+                form.querySelectorAll('[data-number]').forEach(question => {
+                    const number = question.dataset.number;
+                    if (!Object.hasOwn(saved.answers, number)) return;
+                    const row = add(savedAnswers, 'li', undefined, 'review-item');
+                    add(row, 'p', question.querySelector('legend').textContent);
+                    add(row, 'p', saved.answers[number], 'review-answer');
+                });
             }
-            if (state.version !== app.dataset.version) {
-                notice.textContent = 'Бюллетень обновился. Обновите страницу и попробуйте снова.';
-                return;
-            }
+            if (focus) document.querySelector('#cabinet-heading').focus();
+        }
+
+        if (!invite) {
+            notice.textContent = 'Откройте личную ссылку, которую прислал председатель.';
+        } else {
+            call('/api/status').then(async state => {
+                if (state.version !== app.dataset.version) {
+                    notice.textContent = 'Бюллетень обновился. Обновите страницу и попробуйте снова.';
+                    return;
+                }
+                const identity = await call('/api/invitation', {
+                    method: 'POST', body: new URLSearchParams({invite})
+                });
+                const label = identity.surname + ' · гараж №' + identity.garage;
+                document.querySelector('#voter-identity').textContent = label;
+                document.querySelector('#cabinet-identity').textContent = label;
+                saved = identity.ballot;
+                open = identity.open;
+                document.querySelector('#deadline').textContent = !open ? 'Приём голосов закрыт.' :
+                    state.closes_at ? 'До ' + dateFormat.format(new Date(state.closes_at)) + ' по Москве' :
+                        'Приём голосов открыт.';
+                notice.hidden = true;
+                if (saved || !open) showCabinet();
+                else form.hidden = false;
+            }).catch(showError);
+        }
+
+        edit.addEventListener('click', () => {
+            form.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = input.value === saved.answers[input.name];
+            });
             notice.hidden = true;
-            let deadline = 'Приём голосов открыт.';
-            if (state.closes_at) {
-                const date = new Intl.DateTimeFormat('ru-RU', {
-                    dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Moscow'
-                }).format(new Date(state.closes_at));
-                deadline = 'До ' + date + ' по Москве';
-            }
-            document.querySelector('#deadline').textContent = deadline;
+            cabinet.hidden = true;
             form.hidden = false;
-        }).catch(showError);
+            goBack.hidden = false;
+            form.dispatchEvent(new Event('ballot:review'));
+        });
+
+        goBack.querySelector('button').addEventListener('click', () => showCabinet(true));
 
         form.addEventListener('submit', async event => {
             if (event.defaultPrevented) return;
@@ -90,12 +139,11 @@
             notice.hidden = true;
             const body = new URLSearchParams(new FormData(form));
             body.set('version', app.dataset.version);
+            body.set('invite', invite);
+            body.set('previous_ballot', saved ? saved.id : 0);
             try {
-                await call('/api/vote', {method: 'POST', body});
-                form.hidden = true;
-                const received = document.querySelector('#received');
-                received.hidden = false;
-                received.focus();
+                saved = await call('/api/vote', {method: 'POST', body});
+                showCabinet(true);
             } catch (error) {
                 showError(error);
                 notice.focus();
@@ -120,7 +168,7 @@
                 last = current;
                 notice.hidden = false;
                 if (data.published) notice.textContent = 'Окончательные итоги после проверки бюллетеней.';
-                else notice.textContent = 'Предварительный подсчёт по последнему бюллетеню каждого гаража.';
+                else notice.textContent = 'Предварительный подсчёт по последнему бюллетеню каждого участника.';
             } catch (error) {
                 showError(error);
             } finally {
@@ -149,12 +197,13 @@
             return add(cell, 'dd');
         }
 
-        function addBallot(list, row, questions, published) {
+        function addBallot(list, row, questions, published, documents) {
             const [state, id, when, garage, surname, repeated, ...answers] = row;
             const entry = add(list, 'li', undefined, 'registry-ballot');
             const fields = add(entry, 'dl', undefined, 'registry-ballot-fields');
             metricRow(fields, 'Гараж').textContent = '№' + garage;
-            metricRow(fields, 'Фамилия').textContent = surname;
+            metricRow(fields, 'Участник').textContent = surname;
+            metricRow(fields, 'Документ о членстве').textContent = documents[id];
             const time = add(metricRow(fields, 'Получен (МСК)'), 'time', receivedTime.format(new Date(when)));
             time.dateTime = when;
             const status = state === 'Заменён' ? state : state === 'Да' ? 'Учтён' : published ? 'Не учтён' : 'На проверке';
@@ -218,7 +267,7 @@
 
             const stats = add(container, 'dl', undefined, 'registry-stats');
             metricRow(stats, 'Отправок').textContent = data.rows.length;
-            metricRow(stats, 'Гаражей').textContent = data.garages;
+            metricRow(stats, 'Участников').textContent = data.garages;
             metricRow(stats, 'Учтено').textContent = data.accepted;
             const actions = add(container, 'div', undefined, 'button-row registry-actions');
             const results = add(actions, 'button', 'Итоги по проверенным', 'secondary');
@@ -244,7 +293,7 @@
             const form = add(container, 'form');
             const rows = add(form, 'ul', undefined, 'registry-ballots');
             const questions = data.questions || data.headings.slice(6).map(number => [number, '']);
-            data.rows.forEach(row => addBallot(rows, row, questions, data.published));
+            data.rows.forEach(row => addBallot(rows, row, questions, data.published, data.membership_documents));
             if (!data.published) {
                 const save = add(add(form, 'div', undefined, 'registry-save'), 'button', 'Сохранить и показать итоги');
                 save.type = 'submit';
