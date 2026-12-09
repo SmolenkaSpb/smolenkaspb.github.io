@@ -73,11 +73,14 @@
                 return;
             }
             notice.hidden = true;
-            const date = new Intl.DateTimeFormat('ru-RU', {
-                dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Moscow'
-            }).format(new Date(state.closes_at));
-            const label = state.test_mode ? 'Тестовый режим. Пробные голоса не войдут в официальные итоги. ' : '';
-            document.querySelector('#deadline').textContent = label + 'До ' + date + ' по Москве';
+            let deadline = 'Приём голосов открыт.';
+            if (state.closes_at) {
+                const date = new Intl.DateTimeFormat('ru-RU', {
+                    dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Moscow'
+                }).format(new Date(state.closes_at));
+                deadline = 'До ' + date + ' по Москве';
+            }
+            document.querySelector('#deadline').textContent = deadline;
             form.hidden = false;
         }).catch(showError);
 
@@ -117,7 +120,6 @@
                 last = current;
                 notice.hidden = false;
                 if (data.published) notice.textContent = 'Окончательные итоги после проверки бюллетеней.';
-                else if (data.test_mode) notice.textContent = 'Тестовые результаты. Пробные голоса не войдут в официальные итоги.';
                 else notice.textContent = 'Предварительный подсчёт по последнему бюллетеню каждого гаража.';
             } catch (error) {
                 showError(error);
@@ -214,7 +216,6 @@
                 return;
             }
 
-            if (data.test_mode) add(container, 'p', 'Тестовый реестр', 'hint');
             const stats = add(container, 'dl', undefined, 'registry-stats');
             metricRow(stats, 'Отправок').textContent = data.rows.length;
             metricRow(stats, 'Гаражей').textContent = data.garages;
