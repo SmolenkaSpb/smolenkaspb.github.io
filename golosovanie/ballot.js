@@ -48,7 +48,8 @@
         questions.forEach((question, i) => {
             const title = question.querySelector('legend').textContent;
             const selected = question.querySelector('input:checked');
-            addReviewItem(title, selected.value, i + 1, 'Изменить ответ ' + question.dataset.number);
+            const label = selected.closest('label').querySelector('span').textContent;
+            addReviewItem(title, label, i + 1, 'Изменить ответ ' + question.dataset.number);
         });
     }
 

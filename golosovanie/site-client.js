@@ -89,7 +89,11 @@
                     if (!Object.hasOwn(saved.answers, number)) return;
                     const row = add(savedAnswers, 'li', undefined, 'review-item');
                     add(row, 'p', question.querySelector('legend').textContent);
-                    add(row, 'p', saved.answers[number], 'review-answer');
+                    const answer = saved.answers[number];
+                    const field = Array.from(question.querySelectorAll('input[type="radio"]'))
+                        .find(input => input.value === answer);
+                    const label = field ? field.closest('label').querySelector('span').textContent : answer;
+                    add(row, 'p', label, 'review-answer');
                 });
             }
             if (focus) document.querySelector('#cabinet-heading').focus();
