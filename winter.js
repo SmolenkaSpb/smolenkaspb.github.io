@@ -269,15 +269,22 @@
     }
     c.restore();
   }
+  const flightTime=.35;
   function flyingSoil(){
     c.save();c.translate(x,y);c.scale(u,u);
     for(const shot of particles){
-      const t=(time-shot.start)/.35;
+      const t=(time-shot.start)/flightTime;
       if(t<0||t>1)continue;
+      // Convert viewport fractions to the bank's local coordinates.
+      const sx=shot.origin?(shot.origin.x*w-x)/u:-72;
+      const sy=shot.origin?(shot.origin.y*h-y)/u:7;
+      const arc=4*t*(1-t);
       seed=582;
       for(let i=0;i<14;i++){
         const end=shot.target+random()*25-12;
-        stone(-72+(end+72)*t,7+4*t-(110+random()*90)*t*(1-t),2+random()*3,soil[i%5]);
+        const lift=Math.min(30+random()*34,Math.max(8,sy+y/u-6));
+        const spread=(random()-.5)*32;
+        stone(sx+(end-sx)*t+spread*arc,sy+(11-sy)*t-lift*arc,2+random()*3,soil[i%5]);
       }
     }
     c.restore();
@@ -467,7 +474,7 @@
     if(state==='playing'){
       elapsed+=dt;risk+=dt*(.16+.012*elapsed);
       particles=particles.filter(shot=>{
-        if(time-shot.start<.35)return true;
+        if(time-shot.start<flightTime)return true;
         risk=Math.max(0,risk-.16);
         return false;
       });
@@ -488,12 +495,18 @@
     draw();
     if(!reduced.matches||state==='playing'||(state==='lost'&&time-elapsed<1))schedule();
   }
-  dig.onclick=()=>{
+  dig.onclick=event=>{
     if(state==='won'||state==='lost')return;
     if(state==='idle'){
       state='playing';elapsed=0;risk=.39;particles=[];
     }
-    particles.push({start:time,target:50-70*risk});
+    // Use a completed tap so scrolling across the scene never throws soil.
+    const bounds=canvas.getBoundingClientRect();
+    const origin=event.detail||event.clientX||event.clientY ? {
+      x:(event.clientX-bounds.left)/bounds.width,
+      y:(event.clientY-bounds.top)/bounds.height
+    } : null;
+    particles.push({start:time,target:50-70*risk,origin});
     schedule();
   };
   replay.onclick=()=>{
