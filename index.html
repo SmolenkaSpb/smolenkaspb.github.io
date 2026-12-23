@@ -87,6 +87,7 @@
       </form>
     </div>
     <div class="receipt">
+      <h2 class="paper">Квитанция на оплату взноса</h2>
       <div class="issuer"><img src="mark.svg" alt="">ПКСЭГ «Смоленка»</div>
 
       <dl class="rows result" id="result" aria-live="polite">
@@ -207,7 +208,14 @@
         </div>
       </details>
     </dl>
-    <button type="button" class="wide second" id="copy-all">Скопировать все реквизиты</button>
+    <div class="paper payer">
+      <h2>Плательщик</h2>
+      <div>Фамилия, имя, отчество</div>
+      <div>Адрес</div>
+      <div class="sign"><span>Дата</span><span>Подпись</span></div>
+    </div>
+    <p id="print-summary"></p>
+    <button type="button" class="wide second" id="print-payment"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Распечатать платёжку</button>
   </section>
 
 </main>

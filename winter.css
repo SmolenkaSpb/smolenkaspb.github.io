@@ -157,3 +157,38 @@ footer a{margin-left:auto;text-decoration:none}
   .buttons{gap:5px}
   .issuer{font-size:14px}
 }
+
+@media screen and (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
+.paper{display:none}
+#print-summary{margin:12px 0 0;text-align:center;font-size:15px;color:var(--muted)}
+#print-payment{gap:10px}
+#print-payment svg{width:20px}
+@page{size:A4 portrait;margin:16mm}
+@media print{
+  :root{color-scheme:light;--line:#aaa;--muted:#333}
+  body{background:white;color:black;font:11pt/1.4 Arial,sans-serif}
+  header,footer,button,.setup,.note,.issuer,.receipt:before,.qr figcaption,.qr .empty,
+  #contacts,#docs,#reports,#print-summary,#req details,main svg{display:none!important}
+  main,#pay,#bank,#req,.paper{display:block}
+  main,#pay,#bank,.receipt{margin:0;padding:0;max-width:none;border-radius:0;background:none;box-shadow:none;color:black}
+  .receipt{display:grid;grid-template-columns:1fr 50mm;gap:3mm 7mm;overflow:visible}
+  h2{font-size:14pt;letter-spacing:0;margin:0 0 4mm}
+  .receipt h2{grid-column:1/-1;font-size:20pt;border-bottom:2px solid;padding-bottom:4mm}
+  .qr canvas{width:50mm;height:auto;border-radius:0}
+  #result .row:first-child,#result .row:last-child{display:block;min-height:0;padding:2mm 0;border:0}
+  #result dt,.row dt{color:#333;font-size:10pt}
+  #sum{font-size:23pt;letter-spacing:0;color:black}
+  #purpose{font-size:12pt;color:black}
+  #bank{margin-top:6mm}
+  #req{border-bottom:1px solid var(--line)}
+  #req .row{display:grid;grid-template-columns:48mm 1fr;padding:3mm 0;gap:4mm}
+  #req dt{grid-column:1}
+  #req dd{font-size:10.5pt}
+  .payer{margin-top:9mm}
+  .payer div,.payer span{display:flex;align-items:baseline;gap:4mm;margin-top:8mm}
+  .payer div:not(.sign):after,.payer span:after{content:"";flex:1;border-bottom:1px solid}
+  .payer .sign{margin:0;gap:14mm}
+  .payer span{flex:1}
+}

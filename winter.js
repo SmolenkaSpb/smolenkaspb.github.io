@@ -238,6 +238,7 @@
     c.restore();
   }
   function build(){
+    if(!canvas.clientWidth||!canvas.clientHeight)return;
     w=canvas.clientWidth;h=canvas.clientHeight;mobile=w<760;ratio=mobile?1:Math.min(devicePixelRatio,1.5);
     canvas.width=w*ratio;canvas.height=h*ratio;
     c.scale(ratio,ratio);

@@ -108,6 +108,9 @@ if (typeof document !== 'undefined') (function () {
     $('purpose').textContent = current.ready ? current.purpose : 'Сначала введите номер гаража';
     $('purpose').className = current.ready ? '' : 'todo';
     $('sum').textContent = money(current.sum);
+    $('print-summary').textContent = current.ready
+      ? current.purpose + ' · ' + money(current.sum)
+      : 'Для печати укажите номер гаража в форме оплаты.';
     garage.classList.toggle('need', !current.ready);
 
     $('qr-empty').hidden = current.ready;
@@ -170,16 +173,15 @@ if (typeof document !== 'undefined') (function () {
     btn.setAttribute('aria-label', 'Копировать: ' + row.querySelector('dt').textContent);
     wire(btn, function () { return row.querySelector('dd').textContent.trim(); });
   });
-  wire($('copy-all'), function () {
-    var lines = Array.prototype.map.call(rows, function (row) {
-      return row.querySelector('dt').textContent + ': ' + row.querySelector('dd').textContent.trim();
-    });
-    if (current.ready) {
-      lines.push('Назначение платежа: ' + current.purpose);
-      lines.push('Сумма: ' + current.sum + ' руб.');
+  $('print-payment').addEventListener('click', function () {
+    update();
+    if (!current.ready) {
+      garage.focus({ preventScroll: true });
+      garage.scrollIntoView({ block: 'center' });
+      return;
     }
-    return lines.join('\n');
-  }, '✓ Скопировано');
+    window.print();
+  });
 
   $('save-qr').addEventListener('click', function () {
     var btn = this;
