@@ -8,6 +8,9 @@
   const random = () => (seed=seed*16807%2147483647)/2147483647;
   function rect(color,...args) { c.fillStyle=color; c.fillRect(...args); }
   function path(color,...points) {
+    polygon(c,color,points);
+  }
+  function polygon(c,color,points){
     c.beginPath();
     for(let i=0;i<points.length;i+=2)c.lineTo(points[i],points[i+1]);
     c.fillStyle=color;c.fill();
@@ -23,13 +26,20 @@
     rect(g,a-r,b-r,2*r,2*r);
   }
   const bulbs=['#ff595b','#ffd574','#57edc6','#9ccaff'];
+  // Pre-render the glow once per colour, keeping the twinkle dynamic.
+  const lights=bulbs.map(color=>{
+    const lamp=document.createElement('canvas');
+    lamp.width=lamp.height=48;
+    const ctx=lamp.getContext('2d');
+    ctx.shadowBlur=16;
+    ctx.shadowColor=ctx.fillStyle=color;
+    ctx.beginPath();ctx.arc(24,24,4.3,0,2*Math.PI);ctx.fill();
+    return lamp;
+  });
   function light(a,b,i){
     c.save();
-    c.fillStyle=bulbs[i%4];
-    c.shadowColor=c.fillStyle;
-    c.shadowBlur=8*ratio;
     c.globalAlpha=reduced.matches?1:.8+.2*Math.sin(time*2+i);
-    c.beginPath();c.arc(a,b,2.15,0,Math.PI*2);c.fill();
+    c.drawImage(lights[i%4],a-12,b-12,24,24);
     c.restore();
   }
   function garland(){
@@ -78,7 +88,7 @@
     c.restore();
   }
   const reflection=document.createElement('canvas');
-  let visible=true, mobile, nextFrame=0;
+  let visible=true, mobile, nextFrame=0, lastWater=-1;
   const lamps=[];
   function petersburg(){
     const line=Math.round(y-28);
@@ -145,7 +155,8 @@
       if(a>x)lamps.push(a);
     }
   }
-  function water(){
+  const riverLayer=document.createElement('canvas');
+  function water(c){
     const line=Math.round(y-28), t=reduced.matches?0:time;
     const depth=h-line;
     c.save();
@@ -166,7 +177,7 @@
       const wave=Math.sin(i+t*1.4);
       const len=(4+random()*35)*(f+.22);
       const center=a+wave*6;
-      path(i%3?'#a9d6f930':'#071e4180',center-len,b,center,b-1-f,center+len,b+wave,center,b+.6);
+      polygon(c,i%3?'#a9d6f930':'#071e4180',[center-len,b,center,b-1-f,center+len,b+wave,center,b+.6]);
     }
     for(const lamp of lamps){
       for(let i=0;i<38;i++){
@@ -175,7 +186,7 @@
         const b=line+f*depth*.85;
         const r=(2+random()*10)*(.4+f);
         c.globalAlpha=(1-f)*(.5+.36*Math.sin(i+t*2));
-        path('#ffcb80',a-r,b,a,b-1,a+r,b,a,b+1.2);
+        polygon(c,'#ffcb80',[a-r,b,a,b-1,a+r,b,a,b+1.2]);
       }
     }
     c.globalAlpha=1;
@@ -276,6 +287,9 @@
     for(let i=1;x-i*106*u>-80;i++){
       c.save();c.translate(x-i*106*u,y-7*u);c.scale(u,u);garland();c.restore();
     }
+    riverLayer.width=canvas.width;
+    riverLayer.height=Math.ceil((h-y+30)*ratio);
+    lastWater=-1;
     backdrop.width=canvas.width;backdrop.height=canvas.height;
     backdrop.getContext('2d').drawImage(canvas,0,0);
     schedule();
@@ -376,7 +390,16 @@
     c.save();c.beginPath();
     c.moveTo(x-35*u,y-28);c.lineTo(w,y-28);c.lineTo(w,h);
     c.lineTo(0,h);c.lineTo(0,h-30*u);c.lineTo(x-35*u,y+4*u);c.closePath();c.clip();
-    water();c.restore();
+    // Reuse the same ripples between frames. Snow and gameplay stay at display rate.
+    if(time-lastWater>=1/30-.001){
+      const ctx=riverLayer.getContext('2d');
+      ctx.setTransform(ratio,0,0,ratio,0,(30-y)*ratio);
+      ctx.clearRect(0,y-30,w,h-y+31);
+      water(ctx);
+      lastWater=time;
+    }
+    c.drawImage(riverLayer,0,y-30,w,riverLayer.height/ratio);
+    c.restore();
     bank();
     fir();
     const fall=state==='lost'?Math.min(1,(time-elapsed)/.85):0;
@@ -386,11 +409,13 @@
     if(fall>.35)for(let i=0;i<24;i++)rect('#eefaff',x+u*(40+random()*102*fall),y+36*u-160*u*(fall-.35)*(1-fall)*random(),5,3);
     flyingSoil();
     seed=31;
+    c.beginPath();
     for(let i=0;i<Math.min(280,w*(mobile ? .22:.35));i++){
       const size=random()*1.9+.5,speed=reduced.matches?0:time*size;
       const a=(random()*w+speed*9)%w,b=(random()*h+speed*23)%h;
-      c.beginPath();c.arc(a,b,size*.72,0,Math.PI*2);c.fillStyle='#ffffffac';c.fill();
+      c.moveTo(a+size*.72,b);c.arc(a,b,size*.72,0,Math.PI*2);
     }
+    c.fillStyle='#ffffffac';c.fill();
     if(state==='won')celebration(time-elapsed);
   }
   function schedule(){
@@ -399,8 +424,8 @@
   function tick(now){
     frame=0;
     if(!visible||!w)return;
-    if(now<nextFrame){schedule();return}
-    const interval=1000/(mobile?24:40);
+    if(now+1<nextFrame){schedule();return}
+    const interval=1000/60;
     nextFrame=Math.max(now-interval,nextFrame)+interval;
     const dt=last?Math.min(.25,(now-last)/1000):0;
     last=now;time+=dt;
@@ -448,7 +473,7 @@
   let onscreen=true;
   function visibility(){
     visible=onscreen&&!document.hidden;
-    last=0;
+    last=nextFrame=0;
     if(visible)schedule();
   }
   new IntersectionObserver(([entry])=>{
