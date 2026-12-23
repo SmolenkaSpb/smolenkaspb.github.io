@@ -105,11 +105,13 @@
       <figure class="qr">
         <div class="empty" id="qr-empty"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M3 14V4h10M35 4h10v10M45 34v10H35M13 44H3V34M11 11h9v9h-9zM28 11h9v9h-9zM11 28h9v9h-9zM28 28h5v5h5M28 37h2M37 28v1"/></svg>
           <strong>QR-код для оплаты</strong>Появится после ввода номера гаража</div>
-        <canvas id="qr" width="10" height="10" hidden role="img" aria-label="QR-код для оплаты взноса"></canvas>
+        <div id="qr-ready" hidden>
+          <canvas id="qr" width="10" height="10" role="img" aria-label="QR-код для оплаты взноса"></canvas>
+          <button type="button" class="wide" id="save-qr">Скачать QR-код</button>
+        </div>
         <noscript><img src="qr.png" width="440" height="440" alt="QR-код с реквизитами"></noscript>
         <figcaption id="qr-hint" hidden></figcaption>
       </figure>
-      <a class="wide" id="save-qr" download hidden>Скачать QR-код</a>
 
     </div>
     <p class="note">
@@ -222,7 +224,7 @@
 <footer><img src="mark.svg" alt=""> ПКСЭГ «Смоленка» <a href="#top">Наверх ↑</a></footer>
 
 <script src="qrcode.js"></script>
-<script src="app.js?v=qr2"></script>
+<script src="app.js?v=qr3"></script>
 <script src="winter.js?v=adaptive1"></script>
 </body>
 </html>

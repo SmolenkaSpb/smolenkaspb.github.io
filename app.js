@@ -116,22 +116,13 @@ if (typeof document !== 'undefined') (function () {
     garage.classList.toggle('need', !current.ready);
 
     $('qr-empty').hidden = current.ready;
-    canvas.hidden = !current.ready;
-    if (!current.ready) {
-      download.hidden = true;
-      download.removeAttribute('href');
-      rendered = null;
-    }
+    $('qr-ready').hidden = !current.ready;
     $('qr-hint').hidden = !current.ready;
     if (current.ready) {
       if (rendered !== current.qrText) {
-        download.hidden = true;
         drawQr(current.qrText);
-        download.href = canvas.toDataURL('image/png');
-        download.download = 'smolenka-garazh-' + num.replace(/[^0-9A-Za-zА-Яа-я]/g, '') + '.png';
         rendered = current.qrText;
       }
-      download.hidden = false;
       $('qr-hint').textContent = touch
         ? 'Скачайте QR-код и откройте его в приложении банка. Если нужен снимок в галерее, сделайте скриншот.'
         : 'Отсканируйте QR-код камерой в приложении банка: реквизиты, назначение и сумма подставятся сами.';
@@ -142,9 +133,35 @@ if (typeof document !== 'undefined') (function () {
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   window.addEventListener('pageshow', update);
-  download.addEventListener('click', function (event) {
+  download.addEventListener('click', function () {
     update();
-    if (!current.ready) event.preventDefault();
+    if (!current.ready) return;
+    var link = document.createElement('a');
+    link.download = 'smolenka-garazh-' + garage.value.replace(/[^0-9A-Za-zА-Яа-я]/g, '') + '.png';
+    function save(url) {
+      link.href = url;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+    function failed() {
+      $('qr-hint').textContent = 'Не удалось создать файл. Сделайте скриншот QR-кода.';
+    }
+    try {
+      var png = canvas.toDataURL('image/png');
+      if (png.indexOf('data:image/png;base64,') === 0) {
+        save(png);
+        return;
+      }
+    } catch (e) { /* Try the Blob encoder below. */ }
+    try {
+      canvas.toBlob(function (blob) {
+        if (!blob) return failed();
+        var url = URL.createObjectURL(blob);
+        save(url);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+      }, 'image/png');
+    } catch (e) { failed(); }
   });
   update();
 
