@@ -9,33 +9,9 @@
 <meta name="description" content="Оплата взноса, реквизиты, контакты, документы и отчёты гаражного кооператива «Смоленка».">
 <link rel="icon" href="mark.svg">
 <style>
-  :root {
-    --bg: #f4f5f7;
-    --card: #ffffff;
-    --text: #1b1f24;
-    --muted: #5d6675;
-    --line: #dfe3e9;
-    --accent: #1f6feb;
-    --accent-text: #ffffff;
-    --soft: #eef4ff;
-    --warn-bg: #fff7e0;
-    --warn-line: #f0d48a;
-    --ok: #1a7f4b;
-  }
+  :root { --card:white; --accent-text:white; --ok:#1a7f4b; }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #101317;
-      --card: #191d23;
-      --text: #e7eaee;
-      --muted: #a3acb9;
-      --line: #2e353e;
-      --accent: #6aa6ff;
-      --accent-text: #0b1220;
-      --soft: #1c2636;
-      --warn-bg: #2b2513;
-      --warn-line: #5c4d1c;
-      --ok: #4cc38a;
-    }
+    :root { --accent-text:#0b1220; --ok:#4cc38a; }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -45,174 +21,10 @@
     color: var(--text);
     font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
-  main { max-width: 720px; margin: 0 auto; padding: 20px 14px 40px; }
-  header { padding: 8px 4px 16px; }
-  h1 { margin: 0; font-size: 27px; line-height: 1.2; }
-  header p { margin: 6px 0 0; color: var(--muted); }
-  section {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 14px;
-  }
-  h2 { margin: 0 0 12px; font-size: 21px; }
-  a { color: var(--accent); }
-  [hidden] { display: none !important; }
-
-  /* Оплата */
-  .tariff { margin: 0 0 16px; }
-  .tariff b { font-size: 24px; }
-  .tariff span { display: block; color: var(--muted); font-size: 15px; }
-
-  .field { margin: 0 0 14px; border: 0; padding: 0; min-width: 0; }
-  .field > label, .field > legend {
-    display: block; padding: 0; margin-bottom: 6px; font-size: 15px; color: var(--muted);
-  }
-  input[type="text"] {
-    width: 100%;
-    max-width: 200px;
-    font: inherit;
-    font-size: 20px;
-    font-weight: 600;
-    padding: 9px 12px;
-    min-height: 48px;
-    color: var(--text);
-    background: var(--bg);
-    border: 2px solid var(--line);
-    border-radius: 10px;
-  }
-  input[type="text"]:focus { outline: none; border-color: var(--accent); }
-  input[type="text"].need { border-color: #d9822b; }
-
-  .seg { display: flex; gap: 6px; }
-  .seg label { flex: 1 1 0; min-width: 0; }
-  .seg input { position: absolute; opacity: 0; pointer-events: none; }
-  .seg span {
-    display: flex; align-items: center; justify-content: center;
-    min-height: 46px; padding: 6px 8px;
-    border: 2px solid var(--line); border-radius: 10px;
-    background: var(--bg); cursor: pointer; text-align: center;
-    font-weight: 600;
-  }
-  .seg input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-  .seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-  .result {
-    margin-top: 4px;
-    border: 2px solid var(--line);
-    border-radius: 12px;
-    padding: 4px 14px;
-  }
-
-  .rows { margin: 0; }
-  .row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2px 10px;
-    align-items: center;
-    padding: 11px 0;
-    border-top: 1px solid var(--line);
-  }
-  .row:first-child { border-top: 0; }
-  .row dt { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
-  .row dd { margin: 0; overflow-wrap: anywhere; }
-  .row dd.num { font-variant-numeric: tabular-nums; letter-spacing: .02em; font-weight: 600; }
-  .row dd.big { font-size: 19px; font-weight: 600; }
-  .row dd.todo { color: #d9822b; font-weight: 600; }
-
-  button {
-    font: inherit;
-    cursor: pointer;
-    border-radius: 9px;
-    border: 1px solid var(--line);
-    background: var(--soft);
-    color: var(--accent);
-    padding: 8px 12px;
-    font-size: 15px;
-    white-space: nowrap;
-    min-height: 42px;
-  }
-  button:disabled { opacity: .45; cursor: default; }
-  button.done { color: var(--ok); }
-  button.wide {
-    width: 100%;
-    margin-top: 12px;
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-text);
-    font-weight: 600;
-    min-height: 48px;
-    font-size: 17px;
-  }
-  button.wide.second { background: var(--soft); color: var(--accent); border-color: var(--line); }
-  button.wide.done { color: var(--accent-text); }
-  button.wide.second.done { color: var(--ok); }
-
-  .qr { margin: 16px 0 0; text-align: center; }
-  .qr canvas, .qr img {
-    display: block;
-    width: 100%;
-    max-width: 280px;
-    height: auto;
-    margin: 0 auto;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    image-rendering: pixelated;
-  }
-  .qr .empty {
-    max-width: 280px;
-    margin: 0 auto;
-    padding: 28px 16px;
-    border: 2px dashed var(--line);
-    border-radius: 12px;
-    color: var(--muted);
-  }
-  .qr figcaption { margin: 10px auto 0; max-width: 420px; color: var(--muted); font-size: 15px; }
-
-  .note {
-    margin: 14px 0 0;
-    padding: 11px 13px;
-    background: var(--warn-bg);
-    border: 1px solid var(--warn-line);
-    border-radius: 10px;
-    font-size: 15px;
-  }
-
-  details { border-top: 1px solid var(--line); padding: 11px 0 0; }
-  summary { cursor: pointer; color: var(--accent); font-size: 15px; min-height: 30px; }
-  details .row { border-top: 0; padding-bottom: 0; }
-
-  .list { list-style: none; margin: 0; padding: 0; }
-  .list li { padding: 10px 0; border-top: 1px solid var(--line); }
-  .list li:first-child { border-top: 0; padding-top: 2px; }
-  .list li:last-child { padding-bottom: 2px; }
-  .list .label { display: block; color: var(--muted); font-size: 15px; }
-  .list .sub { display: block; font-size: 15px; margin-top: 2px; }
-
-  .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .btn {
-    flex: 1 1 140px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 8px 14px;
-    border-radius: 10px;
-    background: var(--soft);
-    border: 1px solid var(--line);
-    color: var(--accent);
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-
-  @media (min-width: 600px) {
-    main { padding-top: 36px; }
-    h1 { font-size: 31px; }
-    section { padding: 20px 22px; }
-  }
+  [hidden] {display:none!important}
+  a {color:var(--accent)}
+  button {font:inherit;cursor:pointer}
+  button:disabled {cursor:default;opacity:.55}
 </style>
 <link rel="stylesheet" href="winter.css">
 </head>
@@ -231,80 +43,124 @@
   </div>
 </header>
 <main>
-<div>
   <section id="pay">
-    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 10h18 M7 15h4"/></svg>Оплата взноса</h2>
-    <p class="tariff">
-      <b>4 500 ₽ <small>за квартал</small></b>
-      <span>Можно заплатить сразу за полгода или за год.</span>
-    </p>
-
-    <form id="form" autocomplete="off" onsubmit="return false">
-      <div class="field">
-        <label for="garage">Номер вашего гаража</label>
-        <input type="text" id="garage" inputmode="numeric" maxlength="6" placeholder="например, 15">
-      </div>
-
-      <fieldset class="field">
-        <legend>За какой срок платите</legend>
-        <div class="seg">
-          <label><input type="radio" name="kind" value="q" checked><span>Квартал</span></label>
-          <label><input type="radio" name="kind" value="h"><span>Полгода</span></label>
-          <label><input type="radio" name="kind" value="y"><span>Год</span></label>
+    <div class="setup">
+      <h2>Оплата взноса</h2>
+      <p class="intro">Укажите гараж и период, чтобы получить QR-код для банка.</p>
+      <form id="form" autocomplete="off" onsubmit="return false">
+        <div class="field">
+          <label for="garage">Номер гаража</label>
+          <div class="number"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21V8L12 3l10 5v13M6 21V10h12v11M6 14h12M6 18h12"/></svg><input type="text" id="garage" inputmode="numeric" maxlength="6" placeholder="Например, 15"></div>
         </div>
-      </fieldset>
 
-      <fieldset class="field" id="f-quarter">
-        <legend>Какой квартал</legend>
-        <div class="seg">
-          <label><input type="radio" name="quarter" value="1"><span>1</span></label>
-          <label><input type="radio" name="quarter" value="2"><span>2</span></label>
-          <label><input type="radio" name="quarter" value="3"><span>3</span></label>
-          <label><input type="radio" name="quarter" value="4"><span>4</span></label>
+        <fieldset class="field">
+          <legend>Период оплаты</legend>
+          <div class="seg plans">
+            <label><input type="radio" name="kind" value="q" checked><span>Квартал<b data-quarters="1"></b></span></label>
+            <label><input type="radio" name="kind" value="h"><span>Полгода<b data-quarters="2"></b></span></label>
+            <label><input type="radio" name="kind" value="y"><span>Год<b data-quarters="4"></b></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field" id="f-quarter">
+          <legend>Квартал</legend>
+          <div class="seg">
+            <label><input type="radio" name="quarter" value="1"><span>1<small>янв – мар</small></span></label>
+            <label><input type="radio" name="quarter" value="2"><span>2<small>апр – июн</small></span></label>
+            <label><input type="radio" name="quarter" value="3"><span>3<small>июл – сен</small></span></label>
+            <label><input type="radio" name="quarter" value="4"><span>4<small>окт – дек</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field" id="f-half" hidden>
+          <legend>Полугодие</legend>
+          <div class="seg">
+            <label><input type="radio" name="half" value="1"><span>Первое</span></label>
+            <label><input type="radio" name="half" value="2"><span>Второе</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Год</legend>
+          <div class="seg" id="years"></div>
+        </fieldset>
+      </form>
+    </div>
+    <div class="receipt">
+      <div class="issuer"><img src="mark.svg" alt="">ПКСЭГ «Смоленка»</div>
+
+      <dl class="rows result" id="result" aria-live="polite">
+        <div class="row">
+          <dt>К оплате</dt>
+          <dd class="big" id="sum">4 500 ₽</dd>
+          <button type="button" id="copy-sum" aria-label="Копировать сумму">Копировать</button>
         </div>
-      </fieldset>
-
-      <fieldset class="field" id="f-half" hidden>
-        <legend>Какое полугодие</legend>
-        <div class="seg">
-          <label><input type="radio" name="half" value="1"><span>Первое</span></label>
-          <label><input type="radio" name="half" value="2"><span>Второе</span></label>
+        <div class="row">
+          <dt>Назначение платежа</dt>
+          <dd id="purpose">Взнос за Х квартал 20ХХ года, гараж № Х</dd>
+          <button type="button" id="copy-purpose" aria-label="Копировать назначение платежа">Копировать</button>
         </div>
-      </fieldset>
+      </dl>
 
-      <fieldset class="field">
-        <legend>Год</legend>
-        <div class="seg" id="years"></div>
-      </fieldset>
-    </form>
+      <figure class="qr">
+        <div class="empty" id="qr-empty"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M3 14V4h10M35 4h10v10M45 34v10H35M13 44H3V34M11 11h9v9h-9zM28 11h9v9h-9zM11 28h9v9h-9zM28 28h5v5h5M28 37h2M37 28v1"/></svg>
+          <strong>QR-код для оплаты</strong>Появится после ввода номера гаража</div>
+        <canvas id="qr" width="10" height="10" hidden role="img" aria-label="QR-код для оплаты взноса"></canvas>
+        <noscript><img src="qr.png" width="440" height="440" alt="QR-код с реквизитами"></noscript>
+        <figcaption id="qr-hint" hidden></figcaption>
+      </figure>
+      <button type="button" class="wide" id="save-qr" hidden>Сохранить QR-код</button>
 
-    <dl class="rows result" id="result" aria-live="polite">
-      <div class="row">
-        <dt>Назначение платежа</dt>
-        <dd id="purpose">Взнос за Х квартал 20ХХ года, гараж № Х</dd>
-        <button type="button" id="copy-purpose">Копировать</button>
-      </div>
-      <div class="row">
-        <dt>Сумма</dt>
-        <dd class="big" id="sum">4 500 ₽</dd>
-        <button type="button" id="copy-sum">Копировать</button>
-      </div>
-    </dl>
-
-    <figure class="qr">
-      <div class="empty" id="qr-empty">Введите номер гаража — здесь появится QR-код с готовым платежом</div>
-      <canvas id="qr" width="10" height="10" hidden role="img" aria-label="QR-код для оплаты взноса"></canvas>
-      <noscript><img src="qr.png" width="440" height="440" alt="QR-код с реквизитами"></noscript>
-      <figcaption id="qr-hint" hidden></figcaption>
-    </figure>
-    <button type="button" class="wide" id="save-qr" hidden>Сохранить QR-код</button>
-
+    </div>
     <p class="note">
       Слово «Взнос» в назначении обязательно: по нему налоговая видит, что это целевой платёж.
       Период и номер гаража нужны председателю, чтобы зачесть платёж за вашим гаражом.
     </p>
   </section>
 
+  <section id="contacts">
+    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11a9 8 0 0 1-10 8l-7 2 1-5A9 8 0 1 1 21 11 M8 10h8 M8 14h5"/></svg>Контакты</h2>
+    <ul class="list">
+      <li>
+        <span class="label">Председатель</span>
+        Брагин Павел Андреевич
+        <a class="sub" href="https://disk.yandex.ru/i/ERAUbeqXG3aGhA" target="_blank" rel="noopener">Лист записи ЕГРЮЛ</a>
+      </li>
+      <li>
+        <span class="label">Телефон</span>
+        <a href="tel:+79952341111">+7 995 234-11-11</a>
+      </li>
+    </ul>
+    <div class="buttons">
+      <a class="btn primary" href="tel:+79952341111">Позвонить</a>
+      <a class="btn" href="https://t.me/+OzvdoehfO7dlMDdi" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn" href="https://max.ru/join/W1NVmRG1EGF-tEyC3AO_6YmPRljz_OkUfyFeIYQFCik" target="_blank" rel="noopener">MAX</a>
+    </div>
+  </section>
+
+  <section id="docs">
+    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h4"/></svg>Документы</h2>
+    <ul class="list">
+      <li><a href="https://disk.yandex.ru/i/dz3Lug0CdmoeWw" target="_blank" rel="noopener">Устав</a></li>
+      <li><a href="https://disk.yandex.ru/i/uJgsn1-5pmdYHA" target="_blank" rel="noopener">Протокол собрания 2026</a></li>
+      <li><a href="https://disk.yandex.ru/i/-QlGgMO2wdKCRg" target="_blank" rel="noopener">Протокол собрания 2025</a></li>
+      <li>
+
+        <a href="https://disk.yandex.ru/i/t6qfPgkIM7l74g" target="_blank" rel="noopener">Протокол собрания 2024 · № 1</a>
+        <a href="https://disk.yandex.ru/i/YhOtilos3k8LXg" target="_blank" rel="noopener">Протокол собрания 2024 · № 2</a>
+      </li>
+      <li><a href="https://disk.yandex.ru/i/eTNROkW5wVOqOw" target="_blank" rel="noopener">Договор аренды 2025</a></li>
+    </ul>
+  </section>
+
+  <section id="reports">
+    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v17h18 M8 16v-5 M13 16V5 M18 16V8"/></svg>Отчёты</h2>
+    <div class="buttons">
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/1njOmAn-0iHGbVX--Vl-7CVpqLA3AonpNbuzpElse_4w/edit?usp=sharing" target="_blank" rel="noopener">2027 год</a>
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/1IKm5qdJja_aR18x_Mabek0zc09-B9RN2PVbNzCUPWPA/edit?usp=sharing" target="_blank" rel="noopener">2026 год</a>
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/14qtt1UTg5_fFicl57c5-YOWOwxePRFZyzSvAgPX5FPA/edit?usp=sharing" target="_blank" rel="noopener">2025 год</a>
+    </div>
+  </section>
   <section id="bank">
     <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6H2 M5 12v6 M12 12v6 M19 12v6 M2 21h20"/></svg>Реквизиты</h2>
     <dl class="rows" id="req">
@@ -355,52 +211,6 @@
     <button type="button" class="wide second" id="copy-all">Скопировать все реквизиты</button>
   </section>
 
-</div>
-<div>
-  <section id="contacts">
-    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11a9 8 0 0 1-10 8l-7 2 1-5A9 8 0 1 1 21 11 M8 10h8 M8 14h5"/></svg>Контакты</h2>
-    <ul class="list">
-      <li>
-        <span class="label">Председатель</span>
-        Брагин Павел Андреевич
-        <a class="sub" href="https://disk.yandex.ru/i/ERAUbeqXG3aGhA" target="_blank" rel="noopener">Лист записи ЕГРЮЛ</a>
-      </li>
-      <li>
-        <span class="label">Телефон</span>
-        <a href="tel:+79952341111">+7 995 234-11-11</a>
-      </li>
-    </ul>
-    <div class="buttons">
-      <a class="btn primary" href="tel:+79952341111">Позвонить</a>
-      <a class="btn" href="https://t.me/+OzvdoehfO7dlMDdi" target="_blank" rel="noopener">Группа в Telegram</a>
-      <a class="btn" href="https://max.ru/join/W1NVmRG1EGF-tEyC3AO_6YmPRljz_OkUfyFeIYQFCik" target="_blank" rel="noopener">Группа в MAX</a>
-    </div>
-  </section>
-
-  <section id="docs">
-    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h4"/></svg>Документы</h2>
-    <ul class="list">
-      <li><a href="https://disk.yandex.ru/i/dz3Lug0CdmoeWw" target="_blank" rel="noopener">Устав</a></li>
-      <li><a href="https://disk.yandex.ru/i/uJgsn1-5pmdYHA" target="_blank" rel="noopener">Протокол собрания 2026</a></li>
-      <li><a href="https://disk.yandex.ru/i/-QlGgMO2wdKCRg" target="_blank" rel="noopener">Протокол собрания 2025</a></li>
-      <li>
-
-        <a href="https://disk.yandex.ru/i/t6qfPgkIM7l74g" target="_blank" rel="noopener">Протокол собрания 2024 · № 1</a>
-        <a href="https://disk.yandex.ru/i/YhOtilos3k8LXg" target="_blank" rel="noopener">Протокол собрания 2024 · № 2</a>
-      </li>
-      <li><a href="https://disk.yandex.ru/i/eTNROkW5wVOqOw" target="_blank" rel="noopener">Договор аренды 2025</a></li>
-    </ul>
-  </section>
-
-  <section id="reports">
-    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v17h18 M8 16v-5 M13 16V5 M18 16V8"/></svg>Отчёты</h2>
-    <div class="buttons" style="margin-top:0">
-      <a class="btn" href="https://docs.google.com/spreadsheets/d/1njOmAn-0iHGbVX--Vl-7CVpqLA3AonpNbuzpElse_4w/edit?usp=sharing" target="_blank" rel="noopener">2027 год</a>
-      <a class="btn" href="https://docs.google.com/spreadsheets/d/1IKm5qdJja_aR18x_Mabek0zc09-B9RN2PVbNzCUPWPA/edit?usp=sharing" target="_blank" rel="noopener">2026 год</a>
-      <a class="btn" href="https://docs.google.com/spreadsheets/d/14qtt1UTg5_fFicl57c5-YOWOwxePRFZyzSvAgPX5FPA/edit?usp=sharing" target="_blank" rel="noopener">2025 год</a>
-    </div>
-  </section>
-</div>
 </main>
 <footer><img src="mark.svg" alt=""> ПКСЭГ «Смоленка» <a href="#top">Наверх ↑</a></footer>
 

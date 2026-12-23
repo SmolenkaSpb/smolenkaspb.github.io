@@ -55,6 +55,10 @@ if (typeof document !== 'undefined') (function () {
   var current = null;
   var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
+  form.querySelectorAll('[data-quarters]').forEach(function (price) {
+    price.textContent = money(FEE_PER_QUARTER * Number(price.dataset.quarters));
+  });
+
   // Годы: прошлый, текущий, следующий.
   var now = new Date();
   var thisYear = now.getFullYear();
