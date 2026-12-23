@@ -108,7 +108,6 @@ if (typeof document !== 'undefined') (function () {
     $('purpose').textContent = current.ready ? current.purpose : 'Сначала введите номер гаража';
     $('purpose').className = current.ready ? '' : 'todo';
     $('sum').textContent = money(current.sum);
-    $('copy-purpose').disabled = !current.ready;
     garage.classList.toggle('need', !current.ready);
 
     $('qr-empty').hidden = current.ready;
@@ -163,7 +162,6 @@ if (typeof document !== 'undefined') (function () {
     });
   }
 
-  wire($('copy-purpose'), function () { return current.purpose; });
   wire($('copy-sum'), function () { return String(current.sum); });
 
   var rows = document.querySelectorAll('#req .row');
