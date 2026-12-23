@@ -278,6 +278,82 @@
     backdrop.getContext('2d').drawImage(canvas,0,0);
     schedule();
   }
+  function celebration(age){
+    const still=reduced.matches;
+    c.save();
+    c.lineCap='round';
+    const colors=['#ffcf70','#77ffe0','#ff8195','#fff4bd'];
+    for(let burst=0;burst<(still?2:8);burst++){
+      const t=still ? .46:age-burst*.48;
+      if(t<0||t>1.55)continue;
+      const cx=w*(burst%2 ? .84:.16)+Math.sin(burst*4)*w*.055;
+      const cy=h*(.26+.07*(burst%3));
+      seed=713+burst;
+      for(let i=0;i<(mobile?25:46);i++){
+        const angle=i*2.4, radius=Math.min(w*.19,h*.21)*(.55+random()*.5);
+        const trail=Math.max(0,t-.13);
+        c.strokeStyle=colors[(burst+(i%5===0?3:0))%4];
+        c.globalAlpha=Math.max(0,1-Math.pow(t/1.55,2));
+        c.lineWidth=1.8;
+        c.beginPath();
+        for(const v of [trail,t]){
+          const r=radius*(1-Math.exp(-2.6*v));
+          c.lineTo(cx+Math.cos(angle)*r,cy+Math.sin(angle)*r+36*v*v);
+        }
+        c.stroke();
+      }
+    }
+    c.restore();
+
+    // A smiling garage owner in an ushanka.
+    const scale=Math.min(w/390,h/490,1.3);
+    const rise=still?1:1-Math.pow(1-Math.min(1,age/.42),3);
+    if(!rise)return;
+    c.save();
+    c.translate(w*.47,h-(w<420?99:80));
+    c.scale(scale*rise,scale*rise);
+    c.lineJoin='round';c.lineCap='round';
+    const ink='#202b40', skin='#ffbf90', fur='#fff4da';
+    function shape(fill,d,line=3){
+      const p=new Path2D(d);
+      c.fillStyle=fill;c.fill(p);
+      if(line){c.strokeStyle=ink;c.lineWidth=line;c.stroke(p)}
+    }
+    function oval(fill,a,b,rx,ry){
+      c.fillStyle=fill;c.beginPath();c.ellipse(a,b,rx,ry,0,0,Math.PI*2);c.fill();
+    }
+    oval('#10213855',6,0,75,7);
+    shape('#207273','M-65 -3 Q-68 -47 -34 -58 L30 -58 Q52 -57 61 -36 L76 -51 96 -29 Q83 4 40 -4 Z');
+    shape('#164958','M-45 -4 L-39 -28 -35 -4 M37 -4 L34 -31 45 -4',0);
+    shape('#ef583a','M-40 -64 Q-3 -76 40 -61 L36 -42 Q0 -26 -40 -43 Z');
+    shape('#ffc45d','M-25 -42 L-9 -38 -13 -9 -32 -13 Z');
+    shape('#834536','M-46 -84 Q-65 -157 0 -158 Q64 -157 46 -84 Z');
+    shape(skin,'M-40 -111 Q-65 -113 -52 -88 L-40 -82 Q-33 -43 0 -43 Q33 -43 40 -82 L52 -88 Q65 -113 40 -111 L39 -130 -40 -130 Z');
+    for(const side of [-1,1]){
+      c.save();c.scale(side,1);
+      oval('#ee8569',29,-89,10,6);
+      shape(fur,'M9 -111 Q17 -125 32 -115 Q33 -111 29 -110 Q17 -115 9 -107 Z',1.5);
+      shape(ink,'M11 -98 Q19 -112 28 -99 Q19 -104 11 -98',1.6);
+      c.restore();
+    }
+    shape(fur,'M-43 -95 Q-36 -70 -17 -80 L17 -80 Q36 -70 43 -95 Q51 -61 30 -50 Q17 -33 0 -39 Q-17 -33 -30 -50 Q-51 -61 -43 -95Z');
+    shape('#702d36','M-21 -78 Q0 -68 21 -78 Q14 -53 0 -54 Q-14 -53 -21 -78Z',2);
+    oval('#ff8980',0,-60,8,3);
+    shape('#fff','M-16 -76 L16 -76 Q0 -60 -16 -76',0);
+    shape(fur,'M0 -90 Q-11 -95 -22 -84 L-32 -80 Q-20 -69 0 -80 Q20 -69 32 -80 L22 -84 Q11 -95 0 -90Z',2);
+    oval('#ec875e',0,-92,12,9);oval('#ffbc91',-2,-95,8,4);
+    shape('#c6382c','M-50 -117 Q-60 -172 0 -174 Q59 -172 50 -117Z');
+    shape('#533c38','M-50 -142 Q-59 -124 -54 -97 Q-50 -91 -41 -97 L-39 -126 L39 -126 L41 -97 Q50 -91 54 -97 Q59 -124 50 -142Z');
+    shape('#f0623f','M-42 -148 Q0 -159 42 -148 Q49 -136 43 -122 Q0 -128 -43 -122 Q-49 -136 -42 -148Z');
+    shape('#ffdb89','M0 -149 L3 -140 L12 -137 L3 -134 L0 -125 L-3 -134 L-12 -137 L-3 -140Z',0);
+    c.save();
+    c.translate(71,-39);
+    if(!still)c.rotate(.14*Math.sin(age*9)*Math.exp(-age*.78));
+    shape('#ffb749','M-17 1 L-8 -27 14 -21 6 9Z');
+    shape(skin,'M-12 -28 L-14 -47 Q-5 -54 -6 -69 Q-6 -77 1 -75 Q13 -72 7 -51 L29 -51 Q38 -49 33 -40 Q39 -35 32 -29 Q35 -22 28 -19 Q27 -9 12 -14 L-8 -19Z');
+    shape(ink,'M33 -40 L19 -41 M32 -29 L18 -31 M28 -19 L16 -22',2);
+    c.restore();c.restore();
+  }
   function draw(){
     c.drawImage(backdrop,0,0,w,h);
     c.save();c.beginPath();
@@ -298,6 +374,7 @@
       const a=(random()*w+speed*9)%w,b=(random()*h+speed*23)%h;
       c.beginPath();c.arc(a,b,size*.72,0,Math.PI*2);c.fillStyle='#ffffffac';c.fill();
     }
+    if(state==='won')celebration(time-elapsed);
   }
   function schedule(){
     if(visible&&!frame)frame=requestAnimationFrame(tick);
@@ -330,6 +407,8 @@
     if(!reduced.matches||state==='playing'||(state==='lost'&&time-elapsed<1))schedule();
   }
   dig.onclick=()=>{
+    // Ignore the last few taps from the winning streak.
+    if(state==='won'&&time-elapsed<1&&!reduced.matches)return;
     if(state!=='playing'){
       state='playing';elapsed=0;risk=.39;particles=[];
     }
