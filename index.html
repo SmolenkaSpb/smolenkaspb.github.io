@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <title>ПКСЭГ «Смоленка»</title>
 <meta name="description" content="Оплата взноса, реквизиты, контакты, документы и отчёты гаражного кооператива «Смоленка».">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚘</text></svg>">
+<link rel="icon" href="mark.svg">
 <style>
   :root {
     --bg: #f4f5f7;
@@ -214,14 +214,23 @@
     section { padding: 20px 22px; }
   }
 </style>
+<link rel="stylesheet" href="winter.css">
 </head>
 <body>
+<header class="winter">
+  <canvas id="river" aria-hidden="true"></canvas>
+  <nav aria-label="По разделам">
+    <a href="#pay"><img src="mark.svg" alt="">ПКСЭГ</a>
+    <a href="#pay">Оплата</a><a href="#bank">Реквизиты</a><a href="#contacts">Контакты</a><a href="#docs">Документы</a><a href="#reports">Отчёты</a>
+  </nav>
+  <div class="brand">Гаражный кооператив<h1>Смоленка</h1></div>
+  <div class="game">
+    <span id="hint" role="status">Крайний гараж сползает в реку</span>
+    <button id="dig" aria-describedby="hint">Спасти гараж</button>
+  </div>
+</header>
 <main>
-  <header>
-    <h1>🚘 ПКСЭГ «Смоленка»</h1>
-    <p>Оплата взноса, реквизиты, контакты и документы</p>
-  </header>
-
+<div>
   <section id="pay">
     <h2>Оплата взноса</h2>
     <p class="tariff">
@@ -295,7 +304,7 @@
     </p>
   </section>
 
-  <section>
+  <section id="bank">
     <h2>Реквизиты</h2>
     <dl class="rows" id="req">
       <div class="row">
@@ -345,7 +354,9 @@
     <button type="button" class="wide second" id="copy-all">Скопировать все реквизиты</button>
   </section>
 
-  <section>
+</div>
+<div>
+  <section id="contacts">
     <h2>Контакты</h2>
     <ul class="list">
       <li>
@@ -365,7 +376,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="docs">
     <h2>Документы</h2>
     <ul class="list">
       <li><a href="https://disk.yandex.ru/i/dz3Lug0CdmoeWw" target="_blank" rel="noopener">Устав</a></li>
@@ -381,7 +392,7 @@
     </ul>
   </section>
 
-  <section>
+  <section id="reports">
     <h2>Отчёты</h2>
     <div class="buttons" style="margin-top:0">
       <a class="btn" href="https://docs.google.com/spreadsheets/d/1njOmAn-0iHGbVX--Vl-7CVpqLA3AonpNbuzpElse_4w/edit?usp=sharing" target="_blank" rel="noopener">2027 год</a>
@@ -389,9 +400,11 @@
       <a class="btn" href="https://docs.google.com/spreadsheets/d/14qtt1UTg5_fFicl57c5-YOWOwxePRFZyzSvAgPX5FPA/edit?usp=sharing" target="_blank" rel="noopener">2025 год</a>
     </div>
   </section>
+</div>
 </main>
 
 <script src="qrcode.js"></script>
 <script src="app.js"></script>
+<script src="winter.js"></script>
 </body>
 </html>
