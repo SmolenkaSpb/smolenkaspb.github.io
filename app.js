@@ -51,7 +51,8 @@ if (typeof document !== 'undefined') (function () {
   var $ = function (id) { return document.getElementById(id); };
   var garage = $('garage');
   var form = $('form');
-  var canvas = $('qr');
+  var picture = $('qr');
+  var matrix;
   var download = $('save-qr');
   var rendered = null;
   var current = null;
@@ -82,8 +83,8 @@ if (typeof document !== 'undefined') (function () {
 
   function money(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + ' ₽'; }
 
-  function drawQr(text) {
-    var qr = qrMatrix(text);
+  function pngCanvas(qr) {
+    var canvas = document.createElement('canvas');
     var n = qr.getModuleCount();
     var scale = 8, quiet = 4;
     var size = (n + quiet * 2) * scale;
@@ -97,6 +98,7 @@ if (typeof document !== 'undefined') (function () {
         if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
       }
     }
+    return canvas;
   }
 
   function update() {
@@ -120,7 +122,8 @@ if (typeof document !== 'undefined') (function () {
     $('qr-hint').hidden = !current.ready;
     if (current.ready) {
       if (rendered !== current.qrText) {
-        drawQr(current.qrText);
+        matrix = qrMatrix(current.qrText);
+        picture.src = matrix.createDataURL(4, 16);
         rendered = current.qrText;
       }
       $('qr-hint').textContent = touch
@@ -136,6 +139,7 @@ if (typeof document !== 'undefined') (function () {
   download.addEventListener('click', function () {
     update();
     if (!current.ready) return;
+    var canvas = pngCanvas(matrix);
     var link = document.createElement('a');
     link.download = 'smolenka-garazh-' + garage.value.replace(/[^0-9A-Za-zА-Яа-я]/g, '') + '.png';
     function save(url) {

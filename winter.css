@@ -66,8 +66,12 @@ main svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.6;stroke-line
 .note{grid-column:1/-1;border-top:1px solid var(--line);padding:18px 0 6px;margin:0 calc(var(--pad) - 8px);font-size:14px}
 
 /* Квитанция */
-.receipt{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at top right,#36597e,transparent 64%),#0d2440;border-radius:19px;color:white;padding:clamp(22px,2.6vw,36px);display:flex;flex-direction:column;min-width:0}
-.receipt:before{content:'';position:absolute;right:-3%;top:20px;width:42%;height:140px;background:url(skyline.svg) right bottom/contain no-repeat;opacity:.55;z-index:-1}
+.receipt{background-color:#0d2440;
+  background-image:linear-gradient(#0d24405e,#0d24405e),url(skyline.svg),radial-gradient(ellipse at top right,#36597e,transparent 64%);
+  background-position:center,right 14px top 36px,center;
+  background-size:cover,39% auto,cover;
+  background-repeat:no-repeat;
+  border-radius:19px;color:white;padding:clamp(22px,2.6vw,36px);display:flex;flex-direction:column;min-width:0}
 .issuer{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600}
 .issuer img{width:36px}
 dl,dd,figure{margin:0}
@@ -89,7 +93,7 @@ dl,dd,figure{margin:0}
 #result .row:first-child{display:flex;flex-wrap:wrap;gap:2px 12px}
 #result .row:first-child dt{width:100%}
 .qr{text-align:center;margin:auto 0}
-.qr canvas,.qr img{display:block;margin:auto;max-width:100%;width:240px;image-rendering:pixelated;border-radius:12px;background:white}
+.qr img{display:block;height:auto;margin:auto;max-width:100%;width:240px;image-rendering:pixelated;border-radius:12px;background:white}
 .qr figcaption{font-size:14px;line-height:1.4;margin:12px auto 0}
 .empty{padding:32px 12px;color:#c2d3e6;border:1px dashed #ffffff47;border-radius:16px;background:#ffffff06;font-size:14px}
 .empty svg{display:block;margin:0 auto 14px;width:52px;height:52px;color:#ffda9f;stroke-width:2.5}
@@ -133,14 +137,14 @@ footer a{margin-left:auto;text-decoration:none}
   main{display:flex;flex-direction:column;gap:16px;--pad:22px}
   #pay{display:block;padding:10px}
   .setup{padding:14px 10px 24px}
-  .receipt{padding:22px}
+  .receipt{display:block;padding:22px}
+  .qr{margin:10px 0 0}
   .note{padding:14px 0;border:none;margin:0 10px}
   .field{margin-top:20px}
   .empty{padding:22px 12px}
   .result .row{padding:16px 0}
   .result .row:last-child{min-height:0}
   #result .row:first-child{min-height:112px}
-  .receipt:before{top:10px;width:44%}
   h2{font-size:23px}
   #bank .row{grid-template-columns:minmax(0,1fr)}
   #bank button:not(.wide){justify-self:start;margin-top:6px}
@@ -150,8 +154,7 @@ footer a{margin-left:auto;text-decoration:none}
   .seg small{font-size:11px}
   .plans b{font-size:clamp(15px,4.5vw,18px)}
   .plans span,.btn{font-size:13px}
-  .receipt{padding:18px}
-  .receipt:before{width:32%;top:0}
+  .receipt{padding:18px;background-size:cover,31% auto,cover;background-position:center,right 8px top 68px,center}
   #sum{font-size:clamp(27px,8.6vw,36px)}
   #result .row{grid-template-columns:minmax(0,1fr)}
   .intro{font-size:14px}
@@ -170,14 +173,14 @@ footer a{margin-left:auto;text-decoration:none}
 @media print{
   :root{color-scheme:light;--line:#aaa;--muted:#333}
   body{background:white;color:black;font:11pt/1.4 Arial,sans-serif}
-  header,footer,button,#save-qr,.setup,.note,.issuer,.receipt:before,.qr figcaption,.qr .empty,
+  header,footer,button,#save-qr,.setup,.note,.issuer,.qr figcaption,.qr .empty,
   #contacts,#docs,#reports,#print-summary,#req details,main svg{display:none!important}
   main,#pay,#bank,#req,.paper{display:block}
   main,#pay,#bank,.receipt{margin:0;padding:0;max-width:none;border-radius:0;background:none;box-shadow:none;color:black}
   .receipt{display:grid;grid-template-columns:1fr 50mm;gap:3mm 7mm;overflow:visible}
   h2{font-size:14pt;letter-spacing:0;margin:0 0 4mm}
   .receipt h2{grid-column:1/-1;font-size:20pt;border-bottom:2px solid;padding-bottom:4mm}
-  .qr canvas{width:50mm;height:auto;border-radius:0}
+  .qr img{width:50mm;height:auto;border-radius:0}
   #result .row:first-child,#result .row:last-child{display:block;min-height:0;padding:2mm 0;border:0}
   #result dt,.row dt{color:#333;font-size:10pt}
   #sum{font-size:23pt;letter-spacing:0;color:black}

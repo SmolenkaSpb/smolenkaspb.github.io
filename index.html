@@ -26,7 +26,7 @@
   button {font:inherit;cursor:pointer}
   button:disabled {cursor:default;opacity:.55}
 </style>
-<link rel="stylesheet" href="winter.css?v=qr2">
+<link rel="stylesheet" href="winter.css?v=qr4">
 </head>
 <body id="top">
 <header class="winter">
@@ -106,7 +106,7 @@
         <div class="empty" id="qr-empty"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M3 14V4h10M35 4h10v10M45 34v10H35M13 44H3V34M11 11h9v9h-9zM28 11h9v9h-9zM11 28h9v9h-9zM28 28h5v5h5M28 37h2M37 28v1"/></svg>
           <strong>QR-код для оплаты</strong>Появится после ввода номера гаража</div>
         <div id="qr-ready" hidden>
-          <canvas id="qr" width="10" height="10" role="img" aria-label="QR-код для оплаты взноса"></canvas>
+          <img id="qr" width="240" height="240" alt="QR-код для оплаты взноса">
           <button type="button" class="wide" id="save-qr">Скачать QR-код</button>
         </div>
         <noscript><img src="qr.png" width="440" height="440" alt="QR-код с реквизитами"></noscript>
@@ -224,7 +224,7 @@
 <footer><img src="mark.svg" alt=""> ПКСЭГ «Смоленка» <a href="#top">Наверх ↑</a></footer>
 
 <script src="qrcode.js"></script>
-<script src="app.js?v=qr3"></script>
+<script src="app.js?v=qr4"></script>
 <script src="winter.js?v=adaptive1"></script>
 </body>
 </html>
