@@ -184,6 +184,7 @@
     path('#ffcf934d',a-r,b,a-r*.56,b-r*.8,a+r*.45,b-r,a,b-r*.4);
   }
   const soil=['#51362e','#a86a43','#774732','#c88a56','#664234'];
+  const rocks=[];
   function bank(){
     c.save();c.translate(x,y);c.scale(u,u);
     const edge=61-risk*79;
@@ -215,11 +216,10 @@
       }else points.push(-34,6,-19,-11,-43,-20,-58,-8,-span,16);
       path(bands[k],...points);
     }
-    seed=356;
-    for(let i=0;i<(mobile?65:135);i++){
-      const a=-span+random()*(span+62);
-      const depth=15+random()*24;
-      if(a<edge+depth*.52-4)stone(a,contour(a)+depth,1+random()*3,soil[i%5]);
+    for(const rock of rocks){
+      if(rock.a<edge+rock.depth*.52-4){
+        stone(rock.a,contour(rock.a)+rock.depth,rock.radius,rock.color);
+      }
     }
     c.restore();
   }
@@ -241,6 +241,14 @@
     canvas.width=w*ratio;canvas.height=h*ratio;
     c.scale(ratio,ratio);
     seed=53;u=Math.min(w/425,h/405);x=w*.72;y=h*(w<661?.645:.70);
+    // Generate once per layout so erosion only changes visibility.
+    rocks.length=0;
+    seed=356;
+    for(let i=0;i<(mobile?65:135);i++){
+      rocks.push({a:-x/u+random()*(x/u+62),depth:15+random()*24,
+        radius:1+random()*3,color:soil[i%5]});
+    }
+    seed=53;
     rect(gradient(0,y,'#091b34','#345479','#938fa9','#ffbd94'),0,0,w,h);
     for(let i=0;i<w/6;i++)rect('#fff8',random()*w,random()*y*.73,1,1);
     petersburg();
