@@ -1,6 +1,7 @@
 (() => {
   const canvas = document.querySelector('#river'), c = canvas.getContext('2d');
   const dig = document.querySelector('#dig'), hint = document.querySelector('#hint');
+  const replay=document.querySelector('#replay');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const backdrop = document.createElement('canvas');
   let w,h,x,y,u,ratio,seed,frame,last=0,time=0,elapsed=0,risk=.36,state='idle',particles=[];
@@ -399,7 +400,12 @@
       if(risk>=1||elapsed>=20){
         state=risk>=1?'lost':'won';
         hint.textContent=state==='lost'?'Гараж уплыл!':'Гараж спасён!';
-        hint.textContent+=' Нажмите для повтора';elapsed=time;particles=[];
+        elapsed=time;particles=[];
+        dig.disabled=true;
+        replay.hidden=false;
+        // Let the final taps land before accepting a restart.
+        replay.disabled=true;
+        setTimeout(()=>{replay.disabled=false},900);
         if(state==='won')risk=0;
       }
     }
@@ -407,14 +413,21 @@
     if(!reduced.matches||state==='playing'||(state==='lost'&&time-elapsed<1))schedule();
   }
   dig.onclick=()=>{
-    // Ignore the last few taps from the winning streak.
-    if(state==='won'&&time-elapsed<1&&!reduced.matches)return;
-    if(state!=='playing'){
+    if(state==='won'||state==='lost')return;
+    if(state==='idle'){
       state='playing';elapsed=0;risk=.39;particles=[];
     }
-
     particles.push({start:time,target:50-70*risk});
     schedule();
+  };
+  replay.onclick=()=>{
+    if(replay.disabled||(state!=='won'&&state!=='lost'))return;
+    replay.hidden=true;
+    dig.disabled=false;
+    state='idle';
+    last=0;
+    dig.focus({preventScroll:true});
+    dig.click();
   };
   let onscreen=true;
   function visibility(){

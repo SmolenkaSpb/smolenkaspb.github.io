@@ -73,3 +73,6 @@ footer a{margin-left:auto;text-decoration:none}
   #req{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
   #req>.row:first-child,#req details{grid-column:1/-1}
 }
+.game:has(#replay:not([hidden])){padding:4px 4px 4px 14px;gap:12px;border-radius:28px;bottom:25px}
+#replay{pointer-events:auto;touch-action:manipulation;color:#112744;background:#ffd196;border:0;border-radius:24px;font-weight:700;min-height:44px;padding:0 16px}
+#replay:focus-visible{outline:3px solid white;outline-offset:2px}
