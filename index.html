@@ -216,7 +216,7 @@
 </style>
 <link rel="stylesheet" href="winter.css">
 </head>
-<body>
+<body id="top">
 <header class="winter">
   <canvas id="river" aria-hidden="true"></canvas>
   <nav aria-label="По разделам">
@@ -224,17 +224,15 @@
     <a href="#pay">Оплата</a><a href="#bank">Реквизиты</a><a href="#contacts">Контакты</a><a href="#docs">Документы</a><a href="#reports">Отчёты</a>
   </nav>
   <div class="brand">Гаражный кооператив<h1>Смоленка</h1></div>
-  <div class="game">
-    <span id="hint" role="status">Крайний гараж сползает в реку</span>
-    <button id="dig" aria-describedby="hint">Спасти гараж</button>
-  </div>
+  <button id="dig" aria-label="Подбросить землю лопатой" aria-describedby="hint"></button>
+  <div class="game" id="hint" role="status">Нажимайте на пейзаж, чтобы подсыпать землю</div>
 </header>
 <main>
 <div>
   <section id="pay">
-    <h2>Оплата взноса</h2>
+    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 10h18 M7 15h4"/></svg>Оплата взноса</h2>
     <p class="tariff">
-      <b>4 500 ₽ за квартал</b>
+      <b>4 500 ₽ <small>за квартал</small></b>
       <span>Можно заплатить сразу за полгода или за год.</span>
     </p>
 
@@ -305,7 +303,7 @@
   </section>
 
   <section id="bank">
-    <h2>Реквизиты</h2>
+    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6H2 M5 12v6 M12 12v6 M19 12v6 M2 21h20"/></svg>Реквизиты</h2>
     <dl class="rows" id="req">
       <div class="row">
         <dt>Получатель</dt>
@@ -357,7 +355,7 @@
 </div>
 <div>
   <section id="contacts">
-    <h2>Контакты</h2>
+    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11a9 8 0 0 1-10 8l-7 2 1-5A9 8 0 1 1 21 11 M8 10h8 M8 14h5"/></svg>Контакты</h2>
     <ul class="list">
       <li>
         <span class="label">Председатель</span>
@@ -377,23 +375,22 @@
   </section>
 
   <section id="docs">
-    <h2>Документы</h2>
+    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h4"/></svg>Документы</h2>
     <ul class="list">
       <li><a href="https://disk.yandex.ru/i/dz3Lug0CdmoeWw" target="_blank" rel="noopener">Устав</a></li>
       <li><a href="https://disk.yandex.ru/i/uJgsn1-5pmdYHA" target="_blank" rel="noopener">Протокол собрания 2026</a></li>
       <li><a href="https://disk.yandex.ru/i/-QlGgMO2wdKCRg" target="_blank" rel="noopener">Протокол собрания 2025</a></li>
       <li>
-        Протоколы собрания 2024:
-        <a href="https://disk.yandex.ru/i/t6qfPgkIM7l74g" target="_blank" rel="noopener">первый</a>
-        и
-        <a href="https://disk.yandex.ru/i/YhOtilos3k8LXg" target="_blank" rel="noopener">второй</a>
+
+        <a href="https://disk.yandex.ru/i/t6qfPgkIM7l74g" target="_blank" rel="noopener">Протокол собрания 2024 · № 1</a>
+        <a href="https://disk.yandex.ru/i/YhOtilos3k8LXg" target="_blank" rel="noopener">Протокол собрания 2024 · № 2</a>
       </li>
       <li><a href="https://disk.yandex.ru/i/eTNROkW5wVOqOw" target="_blank" rel="noopener">Договор аренды 2025</a></li>
     </ul>
   </section>
 
   <section id="reports">
-    <h2>Отчёты</h2>
+    <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v17h18 M8 16v-5 M13 16V5 M18 16V8"/></svg>Отчёты</h2>
     <div class="buttons" style="margin-top:0">
       <a class="btn" href="https://docs.google.com/spreadsheets/d/1njOmAn-0iHGbVX--Vl-7CVpqLA3AonpNbuzpElse_4w/edit?usp=sharing" target="_blank" rel="noopener">2027 год</a>
       <a class="btn" href="https://docs.google.com/spreadsheets/d/1IKm5qdJja_aR18x_Mabek0zc09-B9RN2PVbNzCUPWPA/edit?usp=sharing" target="_blank" rel="noopener">2026 год</a>
@@ -402,6 +399,7 @@
   </section>
 </div>
 </main>
+<footer><img src="mark.svg" alt=""> ПКСЭГ «Смоленка» <a href="#top">Наверх ↑</a></footer>
 
 <script src="qrcode.js"></script>
 <script src="app.js"></script>
