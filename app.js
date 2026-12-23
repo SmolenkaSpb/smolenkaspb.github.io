@@ -52,6 +52,8 @@ if (typeof document !== 'undefined') (function () {
   var garage = $('garage');
   var form = $('form');
   var canvas = $('qr');
+  var download = $('save-qr');
+  var rendered = null;
   var current = null;
   var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
@@ -115,12 +117,23 @@ if (typeof document !== 'undefined') (function () {
 
     $('qr-empty').hidden = current.ready;
     canvas.hidden = !current.ready;
-    $('save-qr').hidden = !current.ready;
+    if (!current.ready) {
+      download.hidden = true;
+      download.removeAttribute('href');
+      rendered = null;
+    }
     $('qr-hint').hidden = !current.ready;
     if (current.ready) {
-      drawQr(current.qrText);
+      if (rendered !== current.qrText) {
+        download.hidden = true;
+        drawQr(current.qrText);
+        download.href = canvas.toDataURL('image/png');
+        download.download = 'smolenka-garazh-' + num.replace(/[^0-9A-Za-zА-Яа-я]/g, '') + '.png';
+        rendered = current.qrText;
+      }
+      download.hidden = false;
       $('qr-hint').textContent = touch
-        ? 'С телефона: сохраните QR-код и загрузите его в приложении банка (оплата по QR-коду → выбрать из галереи). Реквизиты, назначение и сумма подставятся сами.'
+        ? 'Скачайте QR-код и откройте его в приложении банка. Если нужен снимок в галерее, сделайте скриншот.'
         : 'Отсканируйте QR-код камерой в приложении банка: реквизиты, назначение и сумма подставятся сами.';
     }
     try { localStorage.setItem('garage', num); } catch (e) {}
@@ -128,6 +141,11 @@ if (typeof document !== 'undefined') (function () {
 
   form.addEventListener('input', update);
   form.addEventListener('change', update);
+  window.addEventListener('pageshow', update);
+  download.addEventListener('click', function (event) {
+    update();
+    if (!current.ready) event.preventDefault();
+  });
   update();
 
   function copyText(text) {
@@ -181,26 +199,5 @@ if (typeof document !== 'undefined') (function () {
       return;
     }
     window.print();
-  });
-
-  $('save-qr').addEventListener('click', function () {
-    var btn = this;
-    var name = 'smolenka-garazh-' + garage.value.replace(/[^0-9A-Za-zА-Яа-я]/g, '') + '.png';
-    canvas.toBlob(function (blob) {
-      var file = null;
-      try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
-      if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file] }).catch(function () {});
-        return;
-      }
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = name;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-      flash(btn, '✓ Сохранено');
-    }, 'image/png');
   });
 })();

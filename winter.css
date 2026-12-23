@@ -170,7 +170,7 @@ footer a{margin-left:auto;text-decoration:none}
 @media print{
   :root{color-scheme:light;--line:#aaa;--muted:#333}
   body{background:white;color:black;font:11pt/1.4 Arial,sans-serif}
-  header,footer,button,.setup,.note,.issuer,.receipt:before,.qr figcaption,.qr .empty,
+  header,footer,button,#save-qr,.setup,.note,.issuer,.receipt:before,.qr figcaption,.qr .empty,
   #contacts,#docs,#reports,#print-summary,#req details,main svg{display:none!important}
   main,#pay,#bank,#req,.paper{display:block}
   main,#pay,#bank,.receipt{margin:0;padding:0;max-width:none;border-radius:0;background:none;box-shadow:none;color:black}

@@ -26,7 +26,7 @@
   button {font:inherit;cursor:pointer}
   button:disabled {cursor:default;opacity:.55}
 </style>
-<link rel="stylesheet" href="winter.css?v=tap1">
+<link rel="stylesheet" href="winter.css?v=qr2">
 </head>
 <body id="top">
 <header class="winter">
@@ -109,7 +109,7 @@
         <noscript><img src="qr.png" width="440" height="440" alt="QR-код с реквизитами"></noscript>
         <figcaption id="qr-hint" hidden></figcaption>
       </figure>
-      <button type="button" class="wide" id="save-qr" hidden>Сохранить QR-код</button>
+      <a class="wide" id="save-qr" download hidden>Скачать QR-код</a>
 
     </div>
     <p class="note">
@@ -222,7 +222,7 @@
 <footer><img src="mark.svg" alt=""> ПКСЭГ «Смоленка» <a href="#top">Наверх ↑</a></footer>
 
 <script src="qrcode.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=qr2"></script>
 <script src="winter.js?v=adaptive1"></script>
 </body>
 </html>
