@@ -89,6 +89,39 @@
   }
   const reflection=document.createElement('canvas');
   let visible=true, mobile, nextFrame=0, lastWater=-1;
+  // Measure delivered frames, independent of browser, screen width and device model.
+  const profiles=[
+    {scale:1,    waterHz:15, band:3,   flakes:.17, ripples:.26, sparks:20},
+    {scale:1.25, waterHz:30, band:2,   flakes:.25, ripples:.35, sparks:32},
+    {scale:1.5,  waterHz:60, band:1.5, flakes:.35, ripples:.44, sparks:46}
+  ];
+  let quality=profiles.length-1;
+  let sampleMs=0, samples=0, slow=0, fast=0, recovery=6;
+  function resetSamples(){
+    sampleMs=samples=slow=fast=0;
+  }
+  function adapt(ms){
+    if(ms<=0||ms>250){resetSamples();return}
+    sampleMs+=ms;
+    samples++;
+    if(sampleMs<1000)return;
+    const fps=1000*samples/sampleMs;
+    sampleMs=samples=0;
+    slow=fps<47?slow+1:0;
+    fast=fps>=56?fast+1:0;
+    // Require sustained slowdowns. Back off if a higher setting proves too costly.
+    if(slow>=2&&quality>0){
+      quality--;
+      recovery=Math.min(48,recovery*2);
+    }else if(fast>=recovery&&quality<profiles.length-1){
+      quality++;
+    }else{
+      if(fast>=60)recovery=6;
+      return;
+    }
+    resetSamples();
+    if(ratio!==Math.min(devicePixelRatio,profiles[quality].scale))build();
+  }
   const lamps=[];
   function petersburg(){
     const line=Math.round(y-28);
@@ -163,7 +196,7 @@
     c.translate(0,line);c.scale(1,-1);
     // The reflected buildings stretch and break up toward the foreground.
     for(let d=0;d<depth;){
-      const band=mobile?2:1.5;
+      const band=profiles[quality].band;
       const f=d/depth;
       const shift=(Math.sin(d*.91+t*1.7)+Math.sin(d*.35-t*2.1)+Math.sin(d*1.79+t))*(1.3+f*8);
       c.globalAlpha=.62*(1-f)*(1-f);
@@ -172,13 +205,14 @@
     }
     c.restore();
     seed=783;
-    for(let i=0;i<(mobile?160:380);i++){
+    for(let i=0;i<Math.min(380,w*profiles[quality].ripples);i++){
       const f=random(),a=x-65*u+random()*(w-x+65*u),b=line+f*depth;
       const wave=Math.sin(i+t*1.4);
       const len=(4+random()*35)*(f+.22);
       const center=a+wave*6;
       polygon(c,i%3?'#a9d6f930':'#071e4180',[center-len,b,center,b-1-f,center+len,b+wave,center,b+.6]);
     }
+    seed=337;
     for(const lamp of lamps){
       for(let i=0;i<38;i++){
         const f=random()**1.6;
@@ -250,7 +284,7 @@
   }
   function build(){
     if(!canvas.clientWidth||!canvas.clientHeight)return;
-    w=canvas.clientWidth;h=canvas.clientHeight;mobile=w<760;ratio=mobile?1:Math.min(devicePixelRatio,1.5);
+    w=canvas.clientWidth;h=canvas.clientHeight;mobile=w<760;ratio=Math.min(devicePixelRatio,profiles[quality].scale);
     canvas.width=w*ratio;canvas.height=h*ratio;
     c.scale(ratio,ratio);
     seed=53;u=Math.min(w/425,h/405);x=w*.72;y=h*(w<661?.645:.70);
@@ -305,7 +339,7 @@
       const cx=w*(burst%2 ? .84:.16)+Math.sin(burst*4)*w*.055;
       const cy=h*(.26+.07*(burst%3));
       seed=713+burst;
-      for(let i=0;i<(mobile?25:46);i++){
+      for(let i=0;i<profiles[quality].sparks;i++){
         const angle=i*2.4, radius=Math.min(w*.19,h*.21)*(.55+random()*.5);
         const trail=Math.max(0,t-.13);
         c.strokeStyle=colors[(burst+(i%5===0?3:0))%4];
@@ -391,7 +425,7 @@
     c.moveTo(x-35*u,y-28);c.lineTo(w,y-28);c.lineTo(w,h);
     c.lineTo(0,h);c.lineTo(0,h-30*u);c.lineTo(x-35*u,y+4*u);c.closePath();c.clip();
     // Reuse the same ripples between frames. Snow and gameplay stay at display rate.
-    if(time-lastWater>=1/30-.001){
+    if(time-lastWater>=1/profiles[quality].waterHz-.001){
       const ctx=riverLayer.getContext('2d');
       ctx.setTransform(ratio,0,0,ratio,0,(30-y)*ratio);
       ctx.clearRect(0,y-30,w,h-y+31);
@@ -410,7 +444,7 @@
     flyingSoil();
     seed=31;
     c.beginPath();
-    for(let i=0;i<Math.min(280,w*(mobile ? .22:.35));i++){
+    for(let i=0;i<Math.min(280,w*profiles[quality].flakes);i++){
       const size=random()*1.9+.5,speed=reduced.matches?0:time*size;
       const a=(random()*w+speed*9)%w,b=(random()*h+speed*23)%h;
       c.moveTo(a+size*.72,b);c.arc(a,b,size*.72,0,Math.PI*2);
@@ -428,6 +462,7 @@
     const interval=1000/60;
     nextFrame=Math.max(now-interval,nextFrame)+interval;
     const dt=last?Math.min(.25,(now-last)/1000):0;
+    adapt(last?now-last:0);
     last=now;time+=dt;
     if(state==='playing'){
       elapsed+=dt;risk+=dt*(.16+.012*elapsed);
@@ -473,6 +508,7 @@
   let onscreen=true;
   function visibility(){
     visible=onscreen&&!document.hidden;
+    resetSamples();
     last=nextFrame=0;
     if(visible)schedule();
   }
