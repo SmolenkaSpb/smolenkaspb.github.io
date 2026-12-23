@@ -19,7 +19,8 @@ h1{font-size:17vw;margin-top:6px}
 .winter{height:450px}
 }
 
-#dig{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;touch-action:manipulation;cursor:crosshair}
+#dig{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;-webkit-user-select:none;user-select:none;position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;touch-action:manipulation;cursor:crosshair}
+#dig:active{background:transparent;box-shadow:none}
 #dig:focus-visible{outline:3px solid #ffcc80;outline-offset:-5px}
 nav{position:relative;z-index:2}
 .game{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:7px 15px;background:#071d37d9;border-radius:20px;font-size:clamp(13px,2vw,16px);text-align:center;pointer-events:none;user-select:none}
