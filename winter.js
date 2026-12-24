@@ -190,7 +190,7 @@
   }
   const riverLayer=document.createElement('canvas');
   function water(c){
-    const line=Math.round(y-28), t=reduced.matches?0:time;
+    const line=Math.round(y-28), t=time;
     const depth=h-line;
     c.save();
     c.translate(0,line);c.scale(1,-1);
@@ -335,14 +335,14 @@
     backdrop.getContext('2d').drawImage(canvas,0,0);
     schedule();
   }
+  const bursts=8, burstInterval=.48, burstLife=1.55;
   function celebration(age){
-    const still=reduced.matches;
     c.save();
     c.lineCap='round';
     const colors=['#ffcf70','#77ffe0','#ff8195','#fff4bd'];
-    for(let burst=0;burst<(still?2:8);burst++){
-      const t=still ? .46:age-burst*.48;
-      if(t<0||t>1.55)continue;
+    for(let burst=0;burst<bursts;burst++){
+      const t=age-burst*burstInterval;
+      if(t<0||t>burstLife)continue;
       const cx=w*(burst%2 ? .84:.16)+Math.sin(burst*4)*w*.055;
       const cy=h*(.26+.07*(burst%3));
       seed=713+burst;
@@ -350,7 +350,7 @@
         const angle=i*2.4, radius=Math.min(w*.19,h*.21)*(.55+random()*.5);
         const trail=Math.max(0,t-.13);
         c.strokeStyle=colors[(burst+(i%5===0?3:0))%4];
-        c.globalAlpha=Math.max(0,1-Math.pow(t/1.55,2));
+        c.globalAlpha=Math.max(0,1-Math.pow(t/burstLife,2));
         c.lineWidth=1.8;
         c.beginPath();
         for(const v of [trail,t]){
@@ -364,7 +364,7 @@
 
     // A smiling garage owner in an ushanka.
     const scale=Math.min(w/390,h/490,1.3);
-    const rise=still?1:1-Math.pow(1-Math.min(1,age/.42),3);
+    const rise=1-Math.pow(1-Math.min(1,age/.42),3);
     if(!rise)return;
     c.save();
     c.translate(w*.47,h-(w<420?99:80));
@@ -420,7 +420,7 @@
     shape('#d2dbe0','M-45 -144 Q-45 -156 -19 -155 L-24 -153 Q0 -159 26 -155 L21 -153 42 -151 Q-8 -154 -45 -144',0);
     c.save();
     c.translate(71,-39);
-    if(!still)c.rotate(.14*Math.sin(age*9)*Math.exp(-age*.78));
+    c.rotate(.14*Math.sin(age*9)*Math.exp(-age*.78));
     shape('#f0d7a6','M-17 1 L-8 -27 14 -21 6 9Z');
     shape(skin,'M-12 -28 L-14 -47 Q-5 -54 -6 -69 Q-6 -77 1 -75 Q13 -72 7 -51 L29 -51 Q38 -49 33 -40 Q39 -35 32 -29 Q35 -22 28 -19 Q27 -9 12 -14 L-8 -19Z');
     shape(ink,'M33 -40 L19 -41 M32 -29 L18 -31 M28 -19 L16 -22',2);
@@ -446,13 +446,13 @@
     const fall=state==='lost'?Math.min(1,(time-elapsed)/.85):0;
     c.save();c.beginPath();c.rect(0,0,w,y+36*u);c.clip();
     c.translate(x+36*u*fall,y+u*(154*fall*fall-6));
-    c.rotate(risk*.46+fall+(state==="idle"&&!reduced.matches ? .026*Math.sin(time*1.6):0));garage(0,0,u,'#bf503b');c.scale(u,u);garland();c.restore();
+    c.rotate(risk*.46+fall+(state==="idle" ? .026*Math.sin(time*1.6):0));garage(0,0,u,'#bf503b');c.scale(u,u);garland();c.restore();
     if(fall>.35)for(let i=0;i<24;i++)rect('#eefaff',x+u*(40+random()*102*fall),y+36*u-160*u*(fall-.35)*(1-fall)*random(),5,3);
     flyingSoil();
     seed=31;
     c.beginPath();
     for(let i=0;i<Math.min(280,w*profiles[quality].flakes);i++){
-      const size=random()*1.9+.5,speed=reduced.matches?0:time*size;
+      const size=random()*1.9+.5,speed=time*size;
       const a=(random()*w+speed*9)%w,b=(random()*h+speed*23)%h;
       c.moveTo(a+size*.72,b);c.arc(a,b,size*.72,0,Math.PI*2);
     }
@@ -493,7 +493,7 @@
       }
     }
     draw();
-    if(!reduced.matches||state==='playing'||(state==='lost'&&time-elapsed<1))schedule();
+    schedule();
   }
   dig.onclick=event=>{
     if(state==='won'||state==='lost')return;
@@ -529,6 +529,5 @@
     onscreen=entry.isIntersecting;visibility();
   }).observe(canvas);
   new ResizeObserver(build).observe(canvas);
-  reduced.addEventListener('change',schedule);
   document.addEventListener('visibilitychange',visibility);
 })();
